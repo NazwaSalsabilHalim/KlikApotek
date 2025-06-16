@@ -1,0 +1,58 @@
+import "./assets/tailwind.css";
+import { Route,Routes } from 'react-router-dom';
+import React, { Suspense } from "react";
+const LoginUser = React.lazy(() => import("./pages/auth/LoginUser"))
+const AuthLayout = React.lazy(() => import("./layouts/AuthLayout"))
+function App() {
+  return (
+        //  <Suspense fallback={<Loading />}>
+              <Routes>
+                {/* <Route element={<MainLayout/>}>
+                  <Route path="/" element={<Dashboard />} />
+                  <Route path="/orders" element={<Orders />} />
+                  <Route path="/customers" element={<Customers />} />
+                  <Route path="/Users" element={<Users />} />
+                 
+                </Route> */}
+
+              {/* <Route element={<AuthLayout/>}> */}
+                  <Route path="/LoginGuest" element={<LoginUser />} />
+                  {/* <Route path="/register" element={<Register/>} />
+                  <Route path="/forgot" element={<Forgot/>} /> */}
+               {/* </Route> */}
+               {/* <Route element={<GuestLayout/>}>
+                  <Route path="/Guest" element={<Guest/>} />
+                  <Route path="/About" element={<About/>} />
+                  <Route path="/Product" element={<Product/>} />
+                  <Route path="/Testimoni" element={<Testimoni/>} />
+                  <Route path="/Member" element={<CekMember/>} />
+               </Route>
+
+               <Route element={<ErrorLayout/>}>
+               <Route path="*" element={<NotFound/>}/>
+                    <Route path="/400" element={<ErrorPage code="400"
+        description="Anda tidak memiliki izin untuk mengakses halaman ini. Silakan login atau hubungi admin."
+        imageSrc="/img/400.jpg" />}/>
+                    <Route path="/401" element={<ErrorPage code="401"
+        description="Anda tidak memiliki izin untuk mengakses halaman ini. Silakan login atau hubungi admin."
+        imageSrc="/img/401.png" />}/>
+                    <Route path="/403" element={<ErrorPage code="403"
+        description="Anda tidak memiliki izin untuk mengakses halaman ini. Silakan login atau hubungi admin."
+        imageSrc="/img/403.jpg" />}/>
+               </Route> */}
+
+
+
+               
+
+              </Routes>
+
+             
+              // </Suspense>
+             
+            
+
+  )
+}
+
+export default App
