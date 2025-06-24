@@ -2,18 +2,19 @@ import "./assets/tailwind.css";
 import { Route,Routes } from 'react-router-dom';
 import React, { Suspense } from "react";
 const LoginUser = React.lazy(() => import("./pages/auth/LoginUser"))
+const DashboardGuest = React.lazy(() => import("./pages/DashboardGuest"))
 const AuthLayout = React.lazy(() => import("./layouts/AuthLayout"))
 function App() {
   return (
         //  <Suspense fallback={<Loading />}>
               <Routes>
-                {/* <Route element={<MainLayout/>}>
-                  <Route path="/" element={<Dashboard />} />
-                  <Route path="/orders" element={<Orders />} />
+                {/* <Route element={<MainLayout/>}> */}
+                  <Route path="/" element={<DashboardGuest />} />
+                  {/* <Route path="/orders" element={<Orders />} />
                   <Route path="/customers" element={<Customers />} />
-                  <Route path="/Users" element={<Users />} />
+                  <Route path="/Users" element={<Users />} /> */}
                  
-                </Route> */}
+                {/* </Route> */}
 
               {/* <Route element={<AuthLayout/>}> */}
                   <Route path="/LoginGuest" element={<LoginUser />} />
