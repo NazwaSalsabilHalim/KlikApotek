@@ -13,7 +13,8 @@ const HeaderGuest = () => {
         <Link to="/" className="text-green-600 font-extrabold">Beranda</Link>
         <a href="#about" className="text-black-700">Tentang Kami</a>
         <a href="/Product" className="text-black-700">Produk</a>
-        <a href="#contact" className="text-black-700">Hubungi Kami</a>
+        <a href="#Ulasan" className="text-black-700">Ulasan</a>
+        <a href="#Artikel" className="text-black-700">Artikel</a>
       </nav>
     </header>
   );
