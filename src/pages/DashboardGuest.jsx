@@ -133,7 +133,7 @@ export default function DashboardPembeli() {
           </div>
         </div>
 
-        <Link to="/katalog">
+        <Link to="/Product">
           <button className="mt-10 text-green-600 font-semibold hover:underline">
             Lihat semua →
           </button>
