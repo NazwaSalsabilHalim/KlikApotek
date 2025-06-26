@@ -61,32 +61,32 @@
   },
   {
     "name": "Ibuprofen 200mg",
-    "imageUrl": "/img/product/ibuprofen.jpg",
+    "imageUrl": "/img/product/ibuprofen.png",
     "category": "Demam"
   },
   {
     "name": "Rohto Cool Eye Drop",
-    "imageUrl": "/img/product/rohto.jpg",
+    "imageUrl": "/img/product/rohto.jpeg",
     "category": "Mata"
   },
   {
     "name": "Diapet Herbal",
-    "imageUrl": "/img/product/diapet.jpg",
+    "imageUrl": "/img/product/diapet.png",
     "category": "Pencernaan"
   },
   {
     "name": "Decolgen",
-    "imageUrl": "/img/product/decolgen.jpg",
+    "imageUrl": "/img/product/decolgen.png",
     "category": "Batuk & Flu"
   },
   {
     "name": "Paramex",
-    "imageUrl": "/img/product/paramex.jpg",
+    "imageUrl": "/img/product/paramex.png",
     "category": "Kepala"
   },
   {
     "name": "Tempra Syrup",
-    "imageUrl": "/img/product/tempra.jpg",
+    "imageUrl": "/img/product/tempra.jpeg",
     "category": "Demam"
   },
   {
@@ -96,7 +96,7 @@
   },
   {
     "name": "Promag",
-    "imageUrl": "/img/product/promag.jpg",
+    "imageUrl": "/img/product/promag.png",
     "category": "Pencernaan"
   }
 ]
