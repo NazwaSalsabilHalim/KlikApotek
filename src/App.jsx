@@ -6,6 +6,7 @@ const DashboardGuest = React.lazy(() => import("./pages/DashboardGuest"))
 const DashboardAdmin = React.lazy(() => import("./pages/DashboardAdmin"))
 const AuthLayout = React.lazy(() => import("./layouts/AuthLayout"))
 const ProductCatalog = React.lazy(() => import ("./pages/ProductCatalog"))
+const ProductDetail = React.lazy(() => import ("./pages/ProductDetail"))
 const GuestLayout = React.lazy(() => import("./layouts/GuestLayout"))
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
                   <Route path="/" element={<DashboardGuest />} />
                   <Route path="/Admin" element={<DashboardAdmin />} />
                   <Route path="/Product" element={<ProductCatalog />} />
+                  <Route path="/Product/:slug" element={<ProductDetail />} />
                   {/* <Route path="/orders" element={<Orders />} />
                   <Route path="/customers" element={<Customers />} />
                   <Route path="/Users" element={<Users />} /> */}
