@@ -34,8 +34,6 @@ export default function DashboardPembeli() {
       </section>
 
       {/* Tentang Kami */}
-
-
       <section id="about" className="py-20 px-6 md:px-16 bg-white flex flex-col md:flex-row items-center justify-center">
         <div className="flex-shrink-0 md:pr-8"> 
 
@@ -68,7 +66,7 @@ export default function DashboardPembeli() {
         <h4 className="text-sm text-green-500 font-bold mb-2 uppercase tracking-widest">Katalog Produk</h4>
         <h2 className="text-3xl font-extrabold text-gray-800 mb-12">Selamat Datang di Katalog Produk KlikApotek</h2>
 
-        -+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {/* Produk 1 */}
           <div className="bg-white shadow-md rounded-xl p-4 hover:shadow-lg transition duration-300">
             <h5 className="text-md font-bold text-green-700 mb-2">Betadine</h5>
@@ -146,7 +144,7 @@ export default function DashboardPembeli() {
       </section>
 
       {/* Ulasan Section */}
-      <section className="bg-gray-50 py-16 px-6 md:px-16 text-center">
+      <section  id="Ulasan" className="bg-gray-50 py-16 px-6 md:px-16 text-center">
         <h2 className="text-3xl font-extrabold text-gray-800 mb-12">Ulasan Pengguna KlikApotek</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
@@ -218,7 +216,7 @@ export default function DashboardPembeli() {
       </section>
 
       {/* Blog & News Section */}
-      <section className="py-16 px-6 md:px-16 bg-gray-50 text-gray-800">
+      <section  id="Artikel" className="py-16 px-6 md:px-16 bg-gray-50 text-gray-800">
         <h2 className="text-3xl font-extrabold text-center mb-12">Our Latest News & Blogs</h2>
 
         <div className="grid md:grid-cols-3 gap-8">
