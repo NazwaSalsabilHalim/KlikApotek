@@ -1,61 +1,79 @@
-import React from 'react';
+import React, { useState } from 'react';
+import obatData from '../data/obat.json';
+import { FaHeadSideVirus, FaEyeDropper } from "react-icons/fa";
+import { GiMedicines, GiStomach } from "react-icons/gi";
+import { MdOutlineLocalFireDepartment } from "react-icons/md";
 
 const ProductCatalog = () => {
-  const products = [
-    {
-      name: 'OBH COMBI PLUS BATUL FLU MENTHOL 100 ml',
-      imageUrl: '/path/to/product-image1.jpg',
-    },
-    {
-      name: 'PARATUSIN 10 TABLET',
-      imageUrl: '/path/to/product-image2.jpg',
-    },
-    {
-      name: 'TELFAST PLUS 10 TABLET',
-      imageUrl: '/path/to/product-image3.jpg',
-    },
-    {
-      name: 'TRIDEFIN SIRUP 60 ml',
-      imageUrl: '/path/to/product-image4.jpg',
-    },
+  const [selectedCategory, setSelectedCategory] = useState('Semua');
+
+  const categories = [
+    { label: 'Semua', icon: null },
+    { label: 'Kepala', icon: <FaHeadSideVirus className="text-xl mr-2" /> },
+    { label: 'Batuk & Flu', icon: <GiMedicines className="text-xl mr-2" /> },
+    { label: 'Demam', icon: <MdOutlineLocalFireDepartment className="text-xl mr-2" /> },
+    { label: 'Mata', icon: <FaEyeDropper className="text-xl mr-2" /> },
+    { label: 'Pencernaan', icon: <GiStomach className="text-xl mr-2" /> },
   ];
 
+  const filteredProducts = selectedCategory === 'Semua'
+    ? obatData
+    : obatData.filter(product => product.category === selectedCategory);
+
   return (
-    <div className="flex flex-col items-center p-5">
-      <header className="flex justify-between w-full p-4 bg-white border-b-2 border-gray-200">
-        <div className="text-2xl font-barlow-extrabold text-hijau">HealthShop</div>
+    <div className="min-h-screen bg-gray-50 py-8 px-4">
+      {/* Header */}
+      <header className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center bg-white p-4 shadow-sm rounded-md">
+        <div className="text-2xl font-bold text-green-600">KlikApotek</div>
         <input
           type="text"
-          className="p-2 w-3/5 rounded border border-gray-300"
+          className="mt-4 md:mt-0 p-2 w-full md:w-1/2 border border-gray-300 rounded-md"
           placeholder="Cari obat..."
         />
       </header>
 
-      <div className="flex justify-around w-full mt-5">
-        <div className="px-4 py-2 cursor-pointer text-teks">Kepala</div>
-        <div className="px-4 py-2 cursor-pointer text-teks">Batuk & Flu</div>
-        <div className="px-4 py-2 cursor-pointer text-teks">Demam</div>
-        <div className="px-4 py-2 cursor-pointer text-teks">Mata</div>
-        <div className="px-4 py-2 cursor-pointer text-teks">Pencernaan</div>
+      {/* Category Filter */}
+      <div className="max-w-7xl mx-auto mt-6 flex flex-wrap justify-center gap-4">
+        {categories.map((cat, idx) => (
+          <button
+            key={idx}
+            onClick={() => setSelectedCategory(cat.label)}
+            className={`flex items-center px-4 py-2 rounded-md shadow transition font-medium ${
+              selectedCategory === cat.label
+                ? 'bg-green-600 text-white'
+                : 'bg-white text-gray-600 hover:bg-green-100 hover:text-green-600'
+            }`}
+          >
+            {cat.icon}
+            <span>{cat.label}</span>
+          </button>
+        ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-5 mt-5">
-        {products.map((product, index) => (
-          <div
-            key={index}
-            className="border border-gray-300 p-4 text-center rounded-xl shadow-md"
-          >
-            <img
-              src={product.imageUrl}
-              alt={product.name}
-              className="w-full h-auto mb-3"
-            />
-            <h3 className="text-lg text-teks">{product.name}</h3>
-            <button className="mt-4 px-5 py-2 bg-hijau text-white rounded hover:bg-green-700">
-              Add to Cart
-            </button>
+      {/* Product Grid */}
+      <div className="max-w-7xl mx-auto mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {filteredProducts.length > 0 ? (
+          filteredProducts.map((product, index) => (
+            <div
+              key={index}
+              className="bg-white border border-gray-200 p-4 rounded-xl shadow-md flex flex-col items-center text-center hover:shadow-lg transition"
+            >
+              <img
+                src={product.imageUrl}
+                alt={product.name}
+                className="w-full h-40 object-contain mb-4"
+              />
+              <h3 className="text-md font-semibold text-gray-700">{product.name}</h3>
+              <button className="mt-4 px-5 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition">
+                Add to Cart
+              </button>
+            </div>
+          ))
+        ) : (
+          <div className="text-center col-span-full text-gray-500 mt-10">
+            Tidak ada produk untuk kategori ini.
           </div>
-        ))}
+        )}
       </div>
     </div>
   );

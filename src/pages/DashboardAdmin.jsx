@@ -1,5 +1,6 @@
 import React from 'react';
 import { FaUser, FaShoppingCart } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 
 export default function DashboardAdmin() {
   return (
@@ -26,7 +27,9 @@ export default function DashboardAdmin() {
         <nav className="ml-10 space-x-6 hidden md:flex">
           <button className="text-gray-700 hover:text-green-600">Beranda</button>
           <button className="text-gray-700 hover:text-green-600">Tentang Kami</button>
-          <button className="text-gray-700 hover:text-green-600">Katalog Produk</button>
+          <Link to="/katalog">
+            <button className="text-gray-700 hover:text-green-600">Katalog Produk</button>
+          </Link>
           <button className="text-gray-700 hover:text-green-600">Hubungi Kami</button>
         </nav>
       </header>

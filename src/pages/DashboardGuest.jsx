@@ -1,5 +1,6 @@
 import { BsFillBagCheckFill } from "react-icons/bs";
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 export default function DashboardPembeli() {
   return (
@@ -132,7 +133,11 @@ export default function DashboardPembeli() {
           </div>
         </div>
 
-        <button className="mt-10 text-green-600 font-semibold hover:underline">Lihat semua →</button>
+        <Link to="/katalog">
+          <button className="mt-10 text-green-600 font-semibold hover:underline">
+            Lihat semua →
+          </button>
+        </Link>
       </section>
 
       {/* Ulasan Section */}

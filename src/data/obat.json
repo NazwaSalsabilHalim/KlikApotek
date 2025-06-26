@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Paracetamol 500mg",
+    "imageUrl": "/img/product/Paracetamol.png",
+    "category": "Demam"
+  },
+  {
+    "name": "Bodrex Extra",
+    "imageUrl": "/img/product/bodrex.png",
+    "category": "Kepala"
+  },
+  {
+    "name": "OBH Combi Batuk Menthol",
+    "imageUrl": "/img/product/obhcombi.jpeg",
+    "category": "Batuk & Flu"
+  },
+  {
+    "name": "Insto Dry Eyes",
+    "imageUrl": "/img/product/insto.png",
+    "category": "Mata"
+  },
+  {
+    "name": "Entrostop",
+    "imageUrl": "/img/product/entrostop.jpeg",
+    "category": "Pencernaan"
+  },
+  {
+    "name": "Panadol Extra",
+    "imageUrl": "/img/product/panadol.jpeg",
+    "category": "Kepala"
+  },
+  {
+    "name": "Actifed Plus Cough Syrup",
+    "imageUrl": "/img/product/actifed.jpg",
+    "category": "Batuk & Flu"
+  },
+  {
+    "name": "Sanmol Drop",
+    "imageUrl": "/img/product/sanmol.jpg",
+    "category": "Demam"
+  },
+  {
+    "name": "Visine Tetes Mata",
+    "imageUrl": "/img/product/visine.jpeg",
+    "category": "Mata"
+  },
+  {
+    "name": "Lactobacillus Tablet",
+    "imageUrl": "/img/product/lactobacillus.jpg",
+    "category": "Pencernaan"
+  },
+  {
+    "name": "Neuralgin RX",
+    "imageUrl": "/img/product/neuralgin.jpg",
+    "category": "Kepala"
+  },
+  {
+    "name": "Vicks Formula 44",
+    "imageUrl": "/img/product/vicks.jpg",
+    "category": "Batuk & Flu"
+  },
+  {
+    "name": "Ibuprofen 200mg",
+    "imageUrl": "/img/product/ibuprofen.jpg",
+    "category": "Demam"
+  },
+  {
+    "name": "Rohto Cool Eye Drop",
+    "imageUrl": "/img/product/rohto.jpg",
+    "category": "Mata"
+  },
+  {
+    "name": "Diapet Herbal",
+    "imageUrl": "/img/product/diapet.jpg",
+    "category": "Pencernaan"
+  },
+  {
+    "name": "Decolgen",
+    "imageUrl": "/img/product/decolgen.jpg",
+    "category": "Batuk & Flu"
+  },
+  {
+    "name": "Paramex",
+    "imageUrl": "/img/product/paramex.jpg",
+    "category": "Kepala"
+  },
+  {
+    "name": "Tempra Syrup",
+    "imageUrl": "/img/product/tempra.jpg",
+    "category": "Demam"
+  },
+  {
+    "name": "Insto Regular",
+    "imageUrl": "/img/product/instoregular.jpg",
+    "category": "Mata"
+  },
+  {
+    "name": "Promag",
+    "imageUrl": "/img/product/promag.jpg",
+    "category": "Pencernaan"
+  }
+]
