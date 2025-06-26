@@ -4,7 +4,6 @@ import React from 'react';
 export default function DashboardPembeli() {
   return (
     <div className="min-h-screen bg-gray-50">
-<<<<<<< DashboardGuest
       {/* Hero / Artikel Section */}
       <section className="bg-gray-100 py-20 px-8 flex flex-col md:flex-row items-center justify-between">
         <div className="md:w-1/2 mb-8 md:mb-0">
@@ -43,16 +42,6 @@ export default function DashboardPembeli() {
             Sebagai apotek online modern, KlikApotek menjembatani masyarakat dengan berbagai pilihan obat, alat kesehatan,
             dan produk gaya hidup sehat yang dikurasi langsung dari sumber terpercaya dan apotek resmi. Kami percaya bahwa
             akses terhadap produk kesehatan harus mudah, cepat, dan merata di seluruh wilayah Indonesia.
-=======
-    
-
-      {/* Hero Section */}
-      <section className="bg-green-600 text-white py-16 px-8 flex flex-col md:flex-row items-center justify-between">
-        <div className="text-center md:text-left md:w-1/2">
-          <h1 className="text-4xl font-bold mb-4">Your Prescription for Affordable Health Solutions!</h1>
-          <p className="text-xl mb-6">
-            Elevate your health journey with exclusive discounts and unparalleled convenience. Your path to well-being starts here, where every purchase is a prescription for savings.
->>>>>>> master
           </p>
         </div>
       </section>
