@@ -1,57 +1,299 @@
+import { BsFillBagCheckFill } from "react-icons/bs";
 import React from 'react';
 
-export default function DashboardGuest() {
+export default function DashboardPembeli() {
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-md py-4 px-8 flex items-center justify-between">
-        <div className="flex items-center space-x-4">
-          <div className="text-2xl font-bold text-grey-600">KlikApotek</div>
+      {/* Hero / Artikel Section */}
+      <section className="bg-gray-100 py-20 px-8 flex flex-col md:flex-row items-center justify-between">
+        <div className="md:w-1/2 mb-8 md:mb-0">
+          <h2 className="text-4xl font-bold text-gray-800 mb-4">Artikel..</h2>
+          <p className="mb-6 text-gray-600">Artikel..</p>
+          <button className="bg-green-600 text-white px-6 py-2 rounded">Link artikel</button>
         </div>
-
-        {/* Search Bar and Profile */}
-        <div className="flex-grow mx-8">
-          <input
-            type="text"
-            placeholder="Search medicine, medical products"
-            className="p-2 border rounded-md"
-          />
-          <div className="flex items-center space-x-4">
-            <button>
-              <i className="fas fa-user"></i> {/* Replace with an icon */}
-            </button>
-            <button>
-              <i className="fas fa-shopping-cart"></i> {/* Replace with an icon */}
-            </button>
-          </div>
-        </div>
-
-        {/* Category Buttons */}
-        <div className="ml-auto flex space-x-6">
-          <button className="text-gray-700">Beranda</button>
-          <button className="text-gray-700">Tentang Kami</button>
-          <button className="text-gray-700">Katalog Product</button>
-          <button className="text-gray-700">Hubungi Kami</button>
-       
-        </div>
-      </header>
-
-      {/* Hero Section */}
-      <section className="bg-green-600 text-white py-16 px-8 flex flex-col md:flex-row items-center justify-between">
-        <div className="text-center md:text-left md:w-1/2">
-          <h1 className="text-4xl font-bold mb-4">Your Prescription for Affordable Health Solutions!</h1>
-          <p className="text-xl mb-6">
-            Elevate your health journey with exclusive discounts and unparalleled convenience. Your path to well-being starts here, where every purchase is a prescription for savings.
-          </p>
-          <button className="bg-white text-green-600 py-2 px-6 rounded-md">Start Shopping</button>
-        </div>
-        <div className="md:w-1/2 mt-8 md:mt-0">
-          <img src="/img/Apoteker.png" alt="Medico Store" className="w-full h-auto max-w-xl mx-auto" />
+        <div className="md:w-1/2">
+          <div className="w-60 h-60 rounded-full bg-green-300"></div>
         </div>
       </section>
 
-      {/* Carousel or Product Section (Optional) */}
-      {/* Add your product carousel or another section here */}
+
+      {/* Tentang Kami */}
+      <section className="py-20 px-6 md:px-16 bg-white flex flex-col md:flex-row items-center">
+        {/* Gambar */}
+        <div className="md:w-1/2">
+          <img
+            src="/img/Pills.jpg"
+            alt="Tentang Kami"
+            className="w-full max-w-md rounded-xl shadow-lg"
+          />
+        </div>
+        <div className="md:w-1/2 text-gray-700 text-justify md:ml-0 mt-8 md:mt-0">
+          <h2 className="text-3xl font-extrabold text-gray-800 mb-6 border-l-4 border-green-500 pl-4">
+            Tentang Kami KlikApotek
+          </h2>
+
+          <p className="mb-5 leading-relaxed tracking-wide">
+            <span className="font-semibold text-green-600">KlikApotek</span> adalah platform digital terpercaya yang menghadirkan
+            solusi lengkap untuk kebutuhan kesehatan Anda. Kami berkomitmen menyediakan produk medis dan farmasi
+            berkualitas tinggi dengan harga terjangkau, serta pengalaman belanja yang aman, nyaman, dan efisien.
+          </p>
+
+          <p className="mb-6 leading-relaxed tracking-wide">
+            Sebagai apotek online modern, KlikApotek menjembatani masyarakat dengan berbagai pilihan obat, alat kesehatan,
+            dan produk gaya hidup sehat yang dikurasi langsung dari sumber terpercaya dan apotek resmi. Kami percaya bahwa
+            akses terhadap produk kesehatan harus mudah, cepat, dan merata di seluruh wilayah Indonesia.
+          </p>
+        </div>
+      </section>
+
+      {/* Produk Section */}
+      <section className="bg-gray-50 py-16 px-6 md:px-16 text-center">
+        <h4 className="text-sm text-green-500 font-bold mb-2 uppercase tracking-widest">Katalog Produk</h4>
+        <h2 className="text-3xl font-extrabold text-gray-800 mb-12">Selamat Datang di Katalog Produk KlikApotek</h2>
+
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          {/* Produk 1 */}
+          <div className="bg-white shadow-md rounded-xl p-4 hover:shadow-lg transition duration-300">
+            <h5 className="text-md font-bold text-green-700 mb-2">Betadine</h5>
+            <img
+              src="/img/product/Betadine.jpg"
+              alt="Betadine"
+              className="w-full h-32 object-contain mb-3"
+            />
+            <p className="text-sm text-black-600 mb-3">Rp10.000</p>
+            <div className="flex justify-center">
+              <button className="bg-green-600 text-white px-4 py-1 rounded flex items-center gap-2 hover:bg-green-700 transition duration-200">
+                <BsFillBagCheckFill className="text-lg" />
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          {/* Produk 2 */}
+          <div className="bg-white shadow-md rounded-xl p-4 hover:shadow-lg transition duration-300">
+            <h5 className="text-md font-bold text-green-700 mb-2">Minyak Kayu Putih</h5>
+            <img
+              src="/img/product/MinyakKayuPutih.jpg"
+              alt="Minyak Kayu Putih"
+              className="w-full h-32 object-contain mb-3"
+            />
+            <p className="text-sm text-black-600 mb-3">Rp15.000</p>
+            <div className="flex justify-center">
+              <button className="bg-green-600 text-white px-4 py-1 rounded flex items-center gap-2 hover:bg-green-700 transition duration-200">
+                <BsFillBagCheckFill className="text-lg" />
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          {/* Produk 3 */}
+          <div className="bg-white shadow-md rounded-xl p-4 hover:shadow-lg transition duration-300">
+            <h5 className="text-md font-bold text-green-700 mb-2">Mylanta</h5>
+            <img
+              src="/img/product/Mylanta.jpeg"
+              alt="Mylanta"
+              className="w-full h-32 object-contain mb-3"
+            />
+            <p className="text-sm text-black-600 mb-3">Rp18.500</p>
+            <div className="flex justify-center">
+              <button className="bg-green-600 text-white px-4 py-1 rounded flex items-center gap-2 hover:bg-green-700 transition duration-200">
+                <BsFillBagCheckFill className="text-lg" />
+                Add to Cart
+              </button>
+            </div>
+          </div>
+
+          {/* Produk 4 */}
+          <div className="bg-white shadow-md rounded-xl p-4 hover:shadow-lg transition duration-300">
+            <h5 className="text-md font-bold text-green-700 mb-2">Paracetamol</h5>
+            <img
+              src="/img/product/Paracetamol.png"
+              alt="Paracetamol"
+              className="w-full h-32 object-contain mb-3"
+            />
+            <p className="text-sm text-black-600 mb-3">Rp6.000</p>
+            <div className="flex justify-center">
+              <button className="bg-green-600 text-white px-4 py-1 rounded flex items-center gap-2 hover:bg-green-700 transition duration-200">
+                <BsFillBagCheckFill className="text-lg" />
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button className="mt-10 text-green-600 font-semibold hover:underline">Lihat semua →</button>
+      </section>
+
+      {/* Ulasan Section */}
+      <section className="bg-gray-50 py-16 px-6 md:px-16 text-center">
+        <h2 className="text-3xl font-extrabold text-gray-800 mb-12">Ulasan Pengguna KlikApotek</h2>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+          {/* Testimoni 1 */}
+          <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition">
+            <p className="italic text-gray-600 mb-6">“KlikApotek memudahkan saya membeli obat tanpa harus keluar rumah. Praktis dan cepat!”</p>
+            <div className="flex flex-col items-center">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/4086/4086600.png"
+                alt="Emilia Riska"
+                className="w-14 h-14 rounded-full border-2 border-yellow-400 mb-2"
+              />
+              <h5 className="font-bold text-gray-800">Emilia Riska</h5>
+            </div>
+          </div>
+
+          {/* Testimoni 2 */}
+          <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition">
+            <p className="italic text-gray-600 mb-6">“Produk lengkap, harga terjangkau, dan pengiriman cepat. Saya puas dengan pelayanannya.”</p>
+            <div className="flex flex-col items-center">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/3070/3070620.png"
+                alt="Robert Davis"
+                className="w-14 h-14 rounded-full border-2 border-yellow-400 mb-2"
+              />
+              <h5 className="font-bold text-gray-800">Robert Davis</h5>
+            </div>
+          </div>
+
+          {/* Testimoni 3 */}
+          <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition">
+            <p className="italic text-gray-600 mb-6">“Sudah beberapa kali beli obat di KlikApotek. Cepat, aman, dan terpercaya.”</p>
+            <div className="flex flex-col items-center">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/5615/5615842.png"
+                alt="Michelle Smith"
+                className="w-14 h-14 rounded-full border-2 border-yellow-400 mb-2"
+              />
+              <h5 className="font-bold text-gray-800">Michelle Smith</h5>
+            </div>
+          </div>
+
+          {/* Testimoni 4 */}
+          <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition">
+            <p className="italic text-gray-600 mb-6">“KlikApotek sangat membantu saat anak saya sakit di malam hari. Layanan cepat dan praktis.”</p>
+            <div className="flex flex-col items-center">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/4086/4086699.png"
+                alt="Clara Wijaya"
+                className="w-14 h-14 rounded-full border-2 border-yellow-400 mb-2"
+              />
+              <h5 className="font-bold text-gray-800">Clara Wijaya</h5>
+            </div>
+          </div>
+
+          {/* Testimoni 5 */}
+          <div className="bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition">
+            <p className="italic text-gray-600 mb-6">“Sudah langganan sejak lama. KlikApotek selalu konsisten memberikan pelayanan terbaik.”</p>
+            <div className="flex flex-col items-center">
+              <img
+                src="https://cdn-icons-png.flaticon.com/512/3070/3070695.png"
+                alt="Budi Hartono"
+                className="w-14 h-14 rounded-full border-2 border-yellow-400 mb-2"
+              />
+              <h5 className="font-bold text-gray-800">Budi Hartono</h5>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Blog & News Section */}
+      <section className="py-16 px-6 md:px-16 bg-gray-50 text-gray-800">
+        <h2 className="text-3xl font-extrabold text-center mb-12">Our Latest News & Blogs</h2>
+
+        <div className="grid md:grid-cols-3 gap-8">
+          {/* Artikel Utama */}
+          <div className="md:col-span-1">
+            <img src="/img/blog1.png" alt="Artikel Utama" className="rounded-xl mb-4 w-full h-64 object-cover" />
+            <div className="space-y-3">
+              <div className="flex items-center space-x-3 text-sm text-gray-600">
+                <span className="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-medium">Admin</span>
+                <span className="flex items-center gap-1"><i className="fas fa-calendar-alt"></i> 29 Jan, 2024</span>
+              </div>
+              <h3 className="text-xl font-semibold leading-tight">
+                PENGGOLONGAN OBAT DAN KEGUNAANNYA
+              </h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                Ada beberapa obat yang tidak dapat dibeli secara bebas, melainkan harus dengan resep dokter.
+                Pemilihan obat harus sesuai dengan anjuran dokter karena tanpa penggunaan yang benar, obat bisa
+                membahayakan nyawa.
+              </p>
+              <a
+                href="https://unitkesehatan.ipb.ac.id/penggolongan-obat-dan-kegunaannya/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block mt-2 bg-green-600 text-white text-sm px-4 py-2 rounded hover:bg-green-700 transition"
+              >
+                Read More
+              </a>
+            </div>
+          </div>
+
+          {/* Artikel Lain */}
+          <div className="md:col-span-2 space-y-6">
+            {/* Card 1 */}
+            <div className="flex gap-4 items-start bg-white p-4 rounded-lg shadow">
+              <img src="/img/card1.jpg" alt="Tips Kesehatan" className="w-28 h-28 rounded-lg object-cover" />
+              <div>
+                <div className="flex items-center space-x-3 text-sm text-gray-600 mb-1">
+                  <span className="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-medium">Admin</span>
+                  <span className="flex items-center gap-1"><i className="fas fa-calendar-alt"></i> 4 Mei, 2020</span>
+                </div>
+                <h4 className="font-semibold">Pentingnya Mengenal Kembali Jenis Obat Tradisional pada Masa Pandemik Covid-19.iscover a treasure trove of practical tips for enhancing</h4>
+                <p className="text-sm text-gray-600">Dalam masa pandemik COVID-19 ini makin banyak ditemukan adanya badan atau orang yang menyatakan telah menemukan obat tradisional untuk penanganan COVID-19</p>
+                <a
+                  href="https://farmasi.ugm.ac.id/pentingnya-mengenal-kembali-jenis-obat-tradisional-pada-masa-pandemik-covid-19/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block mt-2 bg-green-600 text-white text-sm px-4 py-2 rounded hover:bg-green-700 transition">
+                  Read More
+                </a>
+              </div>
+            </div>
+
+            {/* Card 2 */}
+            <div className="flex gap-4 items-start bg-white p-4 rounded-lg shadow">
+              <img src="/img/blog2.jpg" alt="Pasien Cerita" className="w-28 h-28 rounded-lg object-cover" />
+              <div>
+                <div className="flex items-center space-x-3 text-sm text-gray-600 mb-1">
+                  <span className="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-medium">Hillary Sekar Pawestri</span>
+                  <span className="flex items-center gap-1"><i className="fas fa-calendar-alt"></i> 24 Maret, 2023</span>
+                </div>
+                <h4 className="font-semibold">25 Jenis Obat Menurut Klasifikasi Medis dan Sediaan</h4>
+                <p className="text-sm text-gray-600">Sebagian besar metode terapi atau penanganan medis hampir
+                  tidak terlepas dari penggunaan obat-obatan. Pasalnya, setiap jenis obat memiliki peran penting
+                  untuk mencegah, mengurangi, dan menyembuhkan berbagai jenis penyakit.</p>
+                <a
+                  href="https://hellosehat.com/obat-suplemen/jenis-obat/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block mt-2 bg-green-600 text-white text-sm px-4 py-2 rounded hover:bg-green-700 transition">
+                  Read More
+                </a>
+              </div>
+            </div>
+
+            {/* Card 3 */}
+            <div className="flex gap-4 items-start bg-white p-4 rounded-lg shadow">
+              <img src="/img/card3.jpg" alt="Komunitas Kesehatan" className="w-28 h-28 rounded-lg object-cover" />
+              <div>
+                <div className="flex items-center space-x-3 text-sm text-gray-600 mb-1">
+                  <span className="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-medium">Infokes</span>
+                  <span className="flex items-center gap-1"><i className="fas fa-calendar-alt"></i> 30 Oct, 2023</span>
+                </div>
+                <h4 className="font-semibold">Mengenal Obat yang Bersumber dari Bahan Alam</h4>
+                <p className="text-sm text-gray-600">Di Indonesia penggunaan obat tradisional masih dipercaya oleh beberapa kalangan untuk mengobati berbagai macam penyakit.</p>
+                <a
+                  href="https://dinkes.kalbarprov.go.id/artikel/mengenal-obat-yang-bersumber-dari-bahan-alam/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block mt-2 bg-green-600 text-white text-sm px-4 py-2 rounded hover:bg-green-700 transition">
+                  Read More
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
