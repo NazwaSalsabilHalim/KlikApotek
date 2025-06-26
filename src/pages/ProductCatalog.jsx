@@ -3,6 +3,7 @@ import obatData from '../data/obat.json';
 import { FaHeadSideVirus, FaEyeDropper } from "react-icons/fa";
 import { GiMedicines, GiStomach } from "react-icons/gi";
 import { MdOutlineLocalFireDepartment } from "react-icons/md";
+import { Link } from 'react-router-dom';
 
 const ProductCatalog = () => {
   const [selectedCategory, setSelectedCategory] = useState('Semua');
@@ -49,11 +50,10 @@ const ProductCatalog = () => {
           <button
             key={idx}
             onClick={() => setSelectedCategory(cat.label)}
-            className={`flex items-center px-4 py-2 rounded-md shadow transition font-medium ${
-              selectedCategory === cat.label
+            className={`flex items-center px-4 py-2 rounded-md shadow transition font-medium ${selectedCategory === cat.label
                 ? 'bg-green-600 text-white'
                 : 'bg-white text-gray-600 hover:bg-green-100 hover:text-green-600'
-            }`}
+              }`}
           >
             {cat.icon}
             <span>{cat.label}</span>
@@ -74,7 +74,12 @@ const ProductCatalog = () => {
                 alt={product.name}
                 className="w-full h-40 object-contain mb-4"
               />
-              <h3 className="text-md font-semibold text-gray-700">{product.name}</h3>
+              <Link
+                to={`/Product/${product.slug}`}
+                className="text-md font-semibold text-green-600 hover:underline"
+              >
+                {product.name}
+              </Link>
               <button className="mt-4 px-5 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition">
                 Add to Cart
               </button>
