@@ -34,8 +34,13 @@ export default function DashboardPembeli() {
       </section>
 
       {/* Tentang Kami */}
+DashboardGuest
       <section className="py-20 px-6 md:px-16 bg-white flex flex-col md:flex-row items-center justify-center">
         <div className="flex-shrink-0 md:pr-8">
+
+      <section id="about" className="py-20 px-6 md:px-16 bg-white flex flex-col md:flex-row items-center justify-center">
+        <div className="flex-shrink-0 md:pr-8"> 
+master
           <img
             src="/img/Pills.jpg"
             alt="Tentang Kami"
@@ -135,7 +140,7 @@ export default function DashboardPembeli() {
           </div>
         </div>
 
-        <Link to="/katalog">
+        <Link to="/Product">
           <button className="mt-10 text-green-600 font-semibold hover:underline">
             Lihat semua →
           </button>

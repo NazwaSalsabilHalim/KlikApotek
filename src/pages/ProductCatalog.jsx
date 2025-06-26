@@ -6,6 +6,7 @@ import { MdOutlineLocalFireDepartment } from "react-icons/md";
 
 const ProductCatalog = () => {
   const [selectedCategory, setSelectedCategory] = useState('Semua');
+  const [searchTerm, setSearchTerm] = useState('');
 
   const categories = [
     { label: 'Semua', icon: null },
@@ -16,9 +17,17 @@ const ProductCatalog = () => {
     { label: 'Pencernaan', icon: <GiStomach className="text-xl mr-2" /> },
   ];
 
-  const filteredProducts = selectedCategory === 'Semua'
-    ? obatData
-    : obatData.filter(product => product.category === selectedCategory);
+  // Filter by category and search term
+  const filteredProducts = obatData.filter((product) => {
+    const matchCategory =
+      selectedCategory === 'Semua' || product.category === selectedCategory;
+
+    const matchSearch = product.name
+      .toLowerCase()
+      .includes(searchTerm.toLowerCase());
+
+    return matchCategory && matchSearch;
+  });
 
   return (
     <div className="min-h-screen bg-gray-50 py-8 px-4">
@@ -27,6 +36,8 @@ const ProductCatalog = () => {
         <div className="text-2xl font-bold text-green-600">KlikApotek</div>
         <input
           type="text"
+          value={searchTerm}
+          onChange={(e) => setSearchTerm(e.target.value)}
           className="mt-4 md:mt-0 p-2 w-full md:w-1/2 border border-gray-300 rounded-md"
           placeholder="Cari obat..."
         />
@@ -71,7 +82,7 @@ const ProductCatalog = () => {
           ))
         ) : (
           <div className="text-center col-span-full text-gray-500 mt-10">
-            Tidak ada produk untuk kategori ini.
+            Tidak ada produk ditemukan.
           </div>
         )}
       </div>
