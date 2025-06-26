@@ -3,18 +3,23 @@ import { Route,Routes } from 'react-router-dom';
 import React, { Suspense } from "react";
 const LoginUser = React.lazy(() => import("./pages/auth/LoginUser"))
 const DashboardGuest = React.lazy(() => import("./pages/DashboardGuest"))
+const DashboardAdmin = React.lazy(() => import("./pages/DashboardAdmin"))
 const AuthLayout = React.lazy(() => import("./layouts/AuthLayout"))
+const ProductCatalog = React.lazy(() => import ("./pages/ProductCatalog"))
+const GuestLayout = React.lazy(() => import("./layouts/GuestLayout"))
 function App() {
   return (
         //  <Suspense fallback={<Loading />}>
               <Routes>
-                {/* <Route element={<MainLayout/>}> */}
+                <Route element={<GuestLayout/>}>
                   <Route path="/" element={<DashboardGuest />} />
+                  <Route path="/Product" element={<ProductCatalog />} />
+                  <Route path="/Admin" element={<DashboardAdmin />} />
                   {/* <Route path="/orders" element={<Orders />} />
                   <Route path="/customers" element={<Customers />} />
                   <Route path="/Users" element={<Users />} /> */}
                  
-                {/* </Route> */}
+                </Route>
 
               {/* <Route element={<AuthLayout/>}> */}
                   <Route path="/LoginGuest" element={<LoginUser />} />
