@@ -1,9 +1,5 @@
 import React, { useState } from 'react';
-// src/LoginUser.jsx
 import { supabase } from '../../supabaseClient'; // Correct import for named export
-
-// Your login logic continues here...
- // Pastikan konfigurasi Supabase sudah benar
 import { useNavigate } from 'react-router-dom';
 
 export default function LoginPage() {
@@ -11,62 +7,57 @@ export default function LoginPage() {
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-
-  const navigate = useNavigate(); // Untuk mengarahkan pengguna setelah login berhasil
+  const navigate = useNavigate(); // For redirecting the user after login
 
   const handleLogin = async (e) => {
     e.preventDefault();
     setIsLoading(true);
     setErrorMessage('');
 
-    // Lakukan autentikasi dengan Supabase Auth
-    const { data: user, error } = await supabase.auth.signInWithPassword({
-      email: email,
-      password: password,
-    });
+    try {
+      // Login using Supabase Auth
+      const { data: user, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: password,
+      });
 
-    if (error) {
-      console.error('Login Error:', error);  // Log error untuk mendapatkan detail error
-      setErrorMessage('Invalid email or password');
-      setIsLoading(false);
-      return;
-    }
+      if (error) {
+        console.error('Login Error:', error.message);  // Log error to get error details
+        setErrorMessage('Invalid email or password');
+        setIsLoading(false);
+        return;
+      }
 
-    // Setelah login berhasil, verifikasi data pengguna di tabel `pembeli`
-    const { data, queryError } = await supabase
-      .from('pembeli')
-      .select('*')
-      .eq('email', email)  // Cek berdasarkan email
-      .single();  // Ambil satu baris berdasarkan email
-
-    if (queryError) {
-      setErrorMessage('Error fetching user data');
-    } else if (data) {
-      setErrorMessage('');
+      // If login is successful, proceed to navigate to the dashboard
       alert('Login successful!');
-      // Arahkan pengguna ke halaman lain, misalnya dashboard
-      navigate('/');
-    } else {
-      setErrorMessage('User not found in pembeli table');
-    }
+      navigate('/'); // Redirect the user to the home or dashboard page
 
-    setIsLoading(false);
+    } catch (error) {
+      setErrorMessage('An unexpected error occurred. Please try again later.');
+      console.error('Unexpected Error:', error);
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  // Fungsi untuk menangani proses forgot password
+  // Handle forgot password
   const handleForgotPassword = async () => {
-    const { error } = await supabase.auth.api.resetPasswordForEmail(email);
-    if (error) {
-      setErrorMessage('Error sending password reset email');
-    } else {
-      alert('Password reset email sent!');
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email);
+      if (error) {
+        setErrorMessage('Error sending password reset email');
+      } else {
+        alert('Password reset email sent!');
+      }
+    } catch (error) {
+      setErrorMessage('An error occurred while resetting the password.');
+      console.error(error);
     }
   };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gray-100">
       <div className="flex bg-white rounded-2xl shadow-lg w-full max-w-5xl p-6">
-        {/* Left Side - Form (50% width, increased min height) */}
         <div className="w-full md:w-1/2 p-6 min-h-[500px]">
           <h2 className="text-2xl font-bold mb-6">Login</h2>
 
@@ -123,14 +114,14 @@ export default function LoginPage() {
 
             <p className="text-center text-sm mt-4">
               Don’t have an account?{' '}
-              <a href="#" className="text-red-500 font-medium hover:underline">
+              <a href="/DaftarAkun" className="text-red-500 font-medium hover:underline">
                 Sign up
               </a>
             </p>
           </form>
         </div>
 
-        {/* Right Side - Image (50% width, increased min height) */}
+        {/* Right Side - Image (50% width) */}
         <div className="w-full md:w-1/2 flex items-center justify-center p-8 bg-gray-50 min-h-[500px]">
           <img
             src="/img/Apotek.jpeg" // Ganti dengan path atau URL gambar yang sesuai
