@@ -4,40 +4,51 @@ import React from 'react';
 export default function DashboardPembeli() {
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Hero / Artikel Section */}
-      <section className="bg-gray-100 py-20 px-8 flex flex-col md:flex-row items-center justify-between">
-        <div className="md:w-1/2 mb-8 md:mb-0">
-          <h2 className="text-4xl font-bold text-gray-800 mb-4">Artikel..</h2>
-          <p className="mb-6 text-gray-600">Artikel..</p>
-          <button className="bg-green-600 text-white px-6 py-2 rounded">Link artikel</button>
+      <section className="bg-green-50 py-12 px-6 md:px-16 flex flex-col md:flex-row items-center justify-between rounded-xl shadow-md">
+
+        {/* Hero Section Content */}
+        <div className="max-w-xl mb-8 md:mb-0">
+          <h2 className="text-3xl font-extrabold text-green-900 mb-4 leading-snug">
+            “Solusi Mudah & Aman untuk Kebutuhan Obat Anda”
+          </h2>
+          <p className="text-black-700 mb-6">
+            KlikApotek adalah platform apotek digital yang menghadirkan kemudahan dalam membeli obat dan produk kesehatan secara online.
+            Kami berkomitmen memberikan layanan cepat, produk terpercaya, dan pengalaman berbelanja yang nyaman di mana pun Anda berada.
+          </p>
+          <a
+            href="https://unitkesehatan.ipb.ac.id/penggolongan-obat-dan-kegunaannya/"
+            target="_blank"
+            rel="noopener noreferrer">
+          </a>
         </div>
-        <div className="md:w-1/2">
-          <div className="w-60 h-60 rounded-full bg-green-300"></div>
+
+        {/* Ilustrasi */}
+        <div className="w-full md:w-1/2 flex justify-center">
+          <img
+            src="/img/bg.png" // Ganti dengan gambar kapsul seperti yang kamu lampirkan
+            alt="Ilustrasi Edukasi Kesehatan"
+            className="w-80 h-auto"
+          />
         </div>
       </section>
 
-
       {/* Tentang Kami */}
-      <section className="py-20 px-6 md:px-16 bg-white flex flex-col md:flex-row items-center">
-        {/* Gambar */}
-        <div className="md:w-1/2">
+      <section className="py-20 px-6 md:px-16 bg-white flex flex-col md:flex-row items-center justify-center">
+        <div className="flex-shrink-0 md:pr-8"> 
           <img
             src="/img/Pills.jpg"
             alt="Tentang Kami"
-            className="w-full max-w-md rounded-xl shadow-lg"
-          />
+            className="w-full max-w-sm rounded-xl shadow-lg"/>
         </div>
-        <div className="md:w-1/2 text-gray-700 text-justify md:ml-0 mt-8 md:mt-0">
+        <div className="md:w-1/2 text-gray-700 text-justify mt-8 md:mt-0"> 
           <h2 className="text-3xl font-extrabold text-gray-800 mb-6 border-l-4 border-green-500 pl-4">
             Tentang Kami KlikApotek
           </h2>
-
           <p className="mb-5 leading-relaxed tracking-wide">
             <span className="font-semibold text-green-600">KlikApotek</span> adalah platform digital terpercaya yang menghadirkan
             solusi lengkap untuk kebutuhan kesehatan Anda. Kami berkomitmen menyediakan produk medis dan farmasi
             berkualitas tinggi dengan harga terjangkau, serta pengalaman belanja yang aman, nyaman, dan efisien.
           </p>
-
           <p className="mb-6 leading-relaxed tracking-wide">
             Sebagai apotek online modern, KlikApotek menjembatani masyarakat dengan berbagai pilihan obat, alat kesehatan,
             dan produk gaya hidup sehat yang dikurasi langsung dari sumber terpercaya dan apotek resmi. Kami percaya bahwa
@@ -51,7 +62,7 @@ export default function DashboardPembeli() {
         <h4 className="text-sm text-green-500 font-bold mb-2 uppercase tracking-widest">Katalog Produk</h4>
         <h2 className="text-3xl font-extrabold text-gray-800 mb-12">Selamat Datang di Katalog Produk KlikApotek</h2>
 
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+        -+        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {/* Produk 1 */}
           <div className="bg-white shadow-md rounded-xl p-4 hover:shadow-lg transition duration-300">
             <h5 className="text-md font-bold text-green-700 mb-2">Betadine</h5>
@@ -238,7 +249,7 @@ export default function DashboardPembeli() {
                   <span className="bg-green-100 text-green-600 px-2 py-1 rounded-full text-xs font-medium">Admin</span>
                   <span className="flex items-center gap-1"><i className="fas fa-calendar-alt"></i> 4 Mei, 2020</span>
                 </div>
-                <h4 className="font-semibold">Pentingnya Mengenal Kembali Jenis Obat Tradisional pada Masa Pandemik Covid-19.iscover a treasure trove of practical tips for enhancing</h4>
+                <h4 className="font-semibold">Pentingnya Mengenal Kembali Jenis Obat Tradisional pada Masa Pandemik Covid-19</h4>
                 <p className="text-sm text-gray-600">Dalam masa pandemik COVID-19 ini makin banyak ditemukan adanya badan atau orang yang menyatakan telah menemukan obat tradisional untuk penanganan COVID-19</p>
                 <a
                   href="https://farmasi.ugm.ac.id/pentingnya-mengenal-kembali-jenis-obat-tradisional-pada-masa-pandemik-covid-19/"
