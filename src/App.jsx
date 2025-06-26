@@ -13,8 +13,8 @@ function App() {
               <Routes>
                 <Route element={<GuestLayout/>}>
                   <Route path="/" element={<DashboardGuest />} />
-                  <Route path="/Product" element={<ProductCatalog />} />
                   <Route path="/Admin" element={<DashboardAdmin />} />
+                  <Route path="/katalog" element={<ProductCatalog />} />
                   {/* <Route path="/orders" element={<Orders />} />
                   <Route path="/customers" element={<Customers />} />
                   <Route path="/Users" element={<Users />} /> */}
