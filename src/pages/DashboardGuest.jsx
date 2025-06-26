@@ -34,7 +34,7 @@ export default function DashboardPembeli() {
       </section>
 
       {/* Tentang Kami */}
-      <section className="py-20 px-6 md:px-16 bg-white flex flex-col md:flex-row items-center justify-center">
+      <section id="about" className="py-20 px-6 md:px-16 bg-white flex flex-col md:flex-row items-center justify-center">
         <div className="flex-shrink-0 md:pr-8"> 
           <img
             src="/img/Pills.jpg"

@@ -11,9 +11,9 @@ const HeaderGuest = () => {
 
       <nav className="flex space-x-6">
         <Link to="/" className="text-green-600 font-extrabold">Beranda</Link>
-        <Link to="/about" className="text-black-700">Tentang Kami</Link>
-        <Link to="/products" className="text-black-700">Katalog Produk</Link>
-        <Link to="/contact" className="text-black-700">Hubungi Kami</Link>
+        <a href="#about" className="text-black-700">Tentang Kami</a>
+        <a href="/Product" className="text-black-700">Produk</a>
+        <a href="#contact" className="text-black-700">Hubungi Kami</a>
       </nav>
     </header>
   );
