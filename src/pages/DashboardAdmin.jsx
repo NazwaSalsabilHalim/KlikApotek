@@ -1,7 +1,7 @@
 import React from 'react';
 import { FaUser, FaShoppingCart } from 'react-icons/fa';
 
-export default function DashboardGuest() {
+export default function DashboardAdmin() {
   return (
     <div className="min-h-screen bg-gray-100 font-sans">
       {/* Header */}

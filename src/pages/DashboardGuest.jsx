@@ -3,38 +3,7 @@ import React from 'react';
 export default function DashboardGuest() {
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* Header */}
-      <header className="bg-white shadow-md py-4 px-8 flex items-center justify-between">
-        <div className="flex items-center space-x-4">
-          <div className="text-2xl font-bold text-grey-600">KlikApotek</div>
-        </div>
-
-        {/* Search Bar and Profile */}
-        <div className="flex-grow mx-8">
-          <input
-            type="text"
-            placeholder="Search medicine, medical products"
-            className="p-2 border rounded-md"
-          />
-          <div className="flex items-center space-x-4">
-            <button>
-              <i className="fas fa-user"></i> {/* Replace with an icon */}
-            </button>
-            <button>
-              <i className="fas fa-shopping-cart"></i> {/* Replace with an icon */}
-            </button>
-          </div>
-        </div>
-
-        {/* Category Buttons */}
-        <div className="ml-auto flex space-x-6">
-          <button className="text-gray-700">Beranda</button>
-          <button className="text-gray-700">Tentang Kami</button>
-          <button className="text-gray-700">Katalog Product</button>
-          <button className="text-gray-700">Hubungi Kami</button>
-       
-        </div>
-      </header>
+    
 
       {/* Hero Section */}
       <section className="bg-green-600 text-white py-16 px-8 flex flex-col md:flex-row items-center justify-between">
