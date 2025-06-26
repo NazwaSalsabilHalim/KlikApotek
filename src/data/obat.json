@@ -1,101 +1,121 @@
 [
   {
     "name": "Paracetamol 500mg",
+    "slug": "paracetamol-500mg",
     "imageUrl": "/img/product/Paracetamol.png",
     "category": "Demam"
   },
   {
     "name": "Bodrex Extra",
+    "slug": "bodrex-extra",
     "imageUrl": "/img/product/bodrex.png",
     "category": "Kepala"
   },
   {
     "name": "OBH Combi Batuk Menthol",
+    "slug": "obh-combi-batuk-menthol",
     "imageUrl": "/img/product/obhcombi.jpeg",
     "category": "Batuk & Flu"
   },
   {
     "name": "Insto Dry Eyes",
+    "slug": "insto-dry-eyes",
     "imageUrl": "/img/product/insto.png",
     "category": "Mata"
   },
   {
     "name": "Entrostop",
+    "slug": "entrostop",
     "imageUrl": "/img/product/entrostop.jpeg",
     "category": "Pencernaan"
   },
   {
     "name": "Panadol Extra",
+    "slug": "panadol-extra",
     "imageUrl": "/img/product/panadol.jpeg",
     "category": "Kepala"
   },
   {
     "name": "Actifed Plus Cough Syrup",
+    "slug": "actifed-plus-cough-syrup",
     "imageUrl": "/img/product/actifed.jpg",
     "category": "Batuk & Flu"
   },
   {
     "name": "Sanmol Drop",
+    "slug": "sanmol-drop",
     "imageUrl": "/img/product/sanmol.jpg",
     "category": "Demam"
   },
   {
     "name": "Visine Tetes Mata",
+    "slug": "visine-tetes-mata",
     "imageUrl": "/img/product/visine.jpeg",
     "category": "Mata"
   },
   {
     "name": "Lactobacillus Tablet",
+    "slug": "lactobacillus-tablet",
     "imageUrl": "/img/product/lactobacillus.jpg",
     "category": "Pencernaan"
   },
   {
     "name": "Neuralgin RX",
+    "slug": "neuralgin-rx",
     "imageUrl": "/img/product/neuralgin.jpg",
     "category": "Kepala"
   },
   {
     "name": "Vicks Formula 44",
+    "slug": "vicks-formula-44",
     "imageUrl": "/img/product/vicks.jpg",
     "category": "Batuk & Flu"
   },
   {
     "name": "Ibuprofen 200mg",
+    "slug": "ibuprofen-200mg",
     "imageUrl": "/img/product/ibuprofen.png",
     "category": "Demam"
   },
   {
     "name": "Rohto Cool Eye Drop",
+    "slug": "rohto-cool-eye-drop",
     "imageUrl": "/img/product/rohto.jpeg",
     "category": "Mata"
   },
   {
     "name": "Diapet Herbal",
+    "slug": "diapet-herbal",
     "imageUrl": "/img/product/diapet.png",
     "category": "Pencernaan"
   },
   {
     "name": "Decolgen",
+    "slug": "decolgen",
     "imageUrl": "/img/product/decolgen.png",
     "category": "Batuk & Flu"
   },
   {
     "name": "Paramex",
+    "slug": "paramex",
     "imageUrl": "/img/product/paramex.png",
     "category": "Kepala"
   },
   {
     "name": "Tempra Syrup",
+    "slug": "tempra-syrup",
     "imageUrl": "/img/product/tempra.jpeg",
     "category": "Demam"
   },
   {
     "name": "Insto Regular",
+    "slug": "insto-regular",
     "imageUrl": "/img/product/instoregular.jpg",
     "category": "Mata"
   },
   {
     "name": "Promag",
+    "slug": "promag",
     "imageUrl": "/img/product/promag.png",
     "category": "Pencernaan"
   }
