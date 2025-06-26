@@ -1,7 +1,11 @@
 import "./assets/tailwind.css";
 import { Route,Routes } from 'react-router-dom';
 import React, { Suspense } from "react";
+
+
+const WaitingForConfirmation = React.lazy(() => import("./pages/auth/Confirmation"))
 const LoginUser = React.lazy(() => import("./pages/auth/LoginUser"))
+const DaftarAkunUser = React.lazy(() => import("./pages/auth/DaftarAkunUser"))
 const DashboardGuest = React.lazy(() => import("./pages/DashboardGuest"))
 const DashboardAdmin = React.lazy(() => import("./pages/DashboardAdmin"))
 const AuthLayout = React.lazy(() => import("./layouts/AuthLayout"))
@@ -33,6 +37,8 @@ function App() {
 
               {/* <Route element={<AuthLayout/>}> */}
                   <Route path="/LoginGuest" element={<LoginUser />} />
+                  <Route path="/DaftarAkun" element={<DaftarAkunUser />} />
+                  <Route path="/Confirmation" element={<WaitingForConfirmation />} />
                   {/* <Route path="/register" element={<Register/>} />
                   <Route path="/forgot" element={<Forgot/>} /> */}
                {/* </Route> */}
