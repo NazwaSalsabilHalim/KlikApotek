@@ -6,7 +6,7 @@ export default function DashboardPembeli() {
   return (
     <div className="min-h-screen bg-gray-50">
       <section className="bg-green-50 py-12 px-6 md:px-16 flex flex-col md:flex-row items-center justify-between rounded-xl shadow-md">
-
+        
         {/* Hero Section Content */}
         <div className="max-w-xl mb-8 md:mb-0">
           <h2 className="text-3xl font-extrabold text-green-900 mb-4 leading-snug">
@@ -35,13 +35,14 @@ export default function DashboardPembeli() {
 
       {/* Tentang Kami */}
       <section className="py-20 px-6 md:px-16 bg-white flex flex-col md:flex-row items-center justify-center">
-        <div className="flex-shrink-0 md:pr-8"> 
+        <div className="flex-shrink-0 md:pr-8">
           <img
             src="/img/Pills.jpg"
             alt="Tentang Kami"
-            className="w-full max-w-sm rounded-xl shadow-lg"/>
+            className="w-full max-w-sm rounded-xl shadow-lg"
+          />
         </div>
-        <div className="md:w-1/2 text-gray-700 text-justify mt-8 md:mt-0"> 
+        <div className="md:w-1/2 text-gray-700 text-justify mt-8 md:mt-0">
           <h2 className="text-3xl font-extrabold text-gray-800 mb-6 border-l-4 border-green-500 pl-4">
             Tentang Kami KlikApotek
           </h2>
@@ -57,6 +58,7 @@ export default function DashboardPembeli() {
           </p>
         </div>
       </section>
+
 
       {/* Produk Section */}
       <section className="bg-gray-50 py-16 px-6 md:px-16 text-center">
