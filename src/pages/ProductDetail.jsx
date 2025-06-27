@@ -62,13 +62,12 @@ const ProductDetail = () => {
             </p>
 
             <button
-              onClick={handleAddToCartClick} // Just navigate now
-              className="bg-green-600 hover:bg-green-700 text-white text-lg font-semibold py-3 px-8 rounded-xl shadow-lg transition-all transform hover:scale-105 flex items-center gap-3"
+              onClick={handleAddToCartClick} // <-- Pastikan onClick memanggil fungsi ini
+              className="mt-auto px-6 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition text-sm font-medium flex items-center gap-2"
             >
-              <BsFillBagCheckFill className="text-xl" />
-              Tambahkan ke Keranjang
+              <BsFillBagCheckFill className="text-lg" />
+              Tambah ke Keranjang
             </button>
-
             <div className="flex flex-wrap items-center gap-4 text-md text-gray-700 pt-4 border-t border-gray-100">
               <div className="flex items-center gap-2">
                 <PackageCheck className="w-5 h-5 text-green-600" />
