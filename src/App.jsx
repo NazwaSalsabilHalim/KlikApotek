@@ -12,7 +12,7 @@ const ProductCatalog = React.lazy(() => import("./pages/ProductCatalog"));
 const HubungiKami = React.lazy(() => import("./pages/HubungiKami"));
 const ProductDetail = React.lazy(() => import("./pages/ProductDetail"));
 const HistoryPemesanan = React.lazy(() => import("./pages/HistoryPemesanan"));
-const Profile = React.lazy(() => import ("./pages/Keranjang"));
+const Keranjang = React.lazy(() => import("./pages/Keranjang"));
 
 // Layouts
 const GuestLayout = React.lazy(() => import("./layouts/GuestLayout"));
@@ -30,6 +30,7 @@ function App() {
           <Route path="/ContactUs" element={<HubungiKami />} />
           <Route path="/HistoryPemesanan" element={<HistoryPemesanan />} />
           <Route path="/Product/:slug" element={<ProductDetail />} />
+          <Route path="/Keranjang" element={<Keranjang />} />
         </Route>
 
         {/* Auth Pages (tidak pakai layout) */}
