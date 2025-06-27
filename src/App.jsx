@@ -1,34 +1,35 @@
 import "./assets/tailwind.css";
-import { Route,Routes } from 'react-router-dom';
+import { Route, Routes } from 'react-router-dom';
 import React, { Suspense } from "react";
 const LoginUser = React.lazy(() => import("./pages/auth/LoginUser"))
 const DashboardGuest = React.lazy(() => import("./pages/DashboardGuest"))
 const DashboardAdmin = React.lazy(() => import("./pages/DashboardAdmin"))
 const AuthLayout = React.lazy(() => import("./layouts/AuthLayout"))
-const ProductCatalog = React.lazy(() => import ("./pages/ProductCatalog"))
-const ProductDetail = React.lazy(() => import ("./pages/ProductDetail"))
+const ProductCatalog = React.lazy(() => import("./pages/ProductCatalog"))
+const ProductDetail = React.lazy(() => import("./pages/ProductDetail"))
+const Keranjang = React.lazy(() => import ('./pages/Keranjang'));
 const GuestLayout = React.lazy(() => import("./layouts/GuestLayout"))
 function App() {
   return (
-        //  <Suspense fallback={<Loading />}>
-              <Routes>
-                <Route element={<GuestLayout/>}>
-                  <Route path="/" element={<DashboardGuest />} />
-                  <Route path="/Admin" element={<DashboardAdmin />} />
-                  <Route path="/Product" element={<ProductCatalog />} />
-                  <Route path="/Product/:slug" element={<ProductDetail />} />
-                  {/* <Route path="/orders" element={<Orders />} />
+    //  <Suspense fallback={<Loading />}>
+    <Routes>
+      <Route element={<GuestLayout />}>
+        <Route path="/" element={<DashboardGuest />} />
+        <Route path="/Admin" element={<DashboardAdmin />} />
+        <Route path="/Product" element={<ProductCatalog />} />
+        <Route path="/Product/:slug" element={<ProductDetail />} />
+        <Route path="/keranjang" element={<Keranjang />} />                  {/* <Route path="/orders" element={<Orders />} />
                   <Route path="/customers" element={<Customers />} />
                   <Route path="/Users" element={<Users />} /> */}
-                 
-                </Route>
 
-              {/* <Route element={<AuthLayout/>}> */}
-                  <Route path="/LoginGuest" element={<LoginUser />} />
-                  {/* <Route path="/register" element={<Register/>} />
+      </Route>
+
+      {/* <Route element={<AuthLayout/>}> */}
+      <Route path="/LoginGuest" element={<LoginUser />} />
+      {/* <Route path="/register" element={<Register/>} />
                   <Route path="/forgot" element={<Forgot/>} /> */}
-               {/* </Route> */}
-               {/* <Route element={<GuestLayout/>}>
+      {/* </Route> */}
+      {/* <Route element={<GuestLayout/>}>
                   <Route path="/Guest" element={<Guest/>} />
                   <Route path="/About" element={<About/>} />
                   <Route path="/Product" element={<Product/>} />
@@ -51,14 +52,14 @@ function App() {
 
 
 
-               
 
-              </Routes>
 
-             
-              // </Suspense>
-             
-            
+    </Routes>
+
+
+    // </Suspense>
+
+
 
   )
 }

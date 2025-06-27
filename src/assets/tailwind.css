@@ -1,59 +1,89 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* Font Definitions */
 @font-face {
     font-family: 'Barlow';
-    src: url('/fonts/Barlow-Regular.ttf');
-}
-
-@font-face {
-    font-family: 'Poppins';
-    src: url('/fonts/Poppins-Regular.ttf');
-}
-
-@font-face {
-    font-family: 'Poppins-ExtraBold';
-    src: url('/fonts/Poppins-ExtraBold.ttf');
+    src: url('/fonts/Barlow-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
 }
 
 @font-face {
     font-family: 'Barlow-ExtraBold';
-    src: url('/fonts/Barlow-ExtraBold.ttf');
+    src: url('/fonts/Barlow-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Poppins';
+    src: url('/fonts/Poppins-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Poppins-ExtraBold';
+    src: url('/fonts/Poppins-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-display: swap;
 }
 
 @font-face {
     font-family: "Anton-Regular";
-    src: url('/fonts/Anton-Regular.ttf');
+    src: url('/fonts/Anton-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
 }
 
 @font-face {
     font-family: "Arvo-Bold";
-    src: url('/fonts/Arvo-Bold.ttf');
+    src: url('/fonts/Arvo-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-display: swap;
 }
 
-@theme {
-    --font-barlow: "Barlow", sans-serif;
-    --font-barlow-extrabold: "Barlow-ExtraBold", sans-serif;
-    --font-poppins: "Poppins", sans-serif;
-    --font-poppins-extrabold: "Poppins-ExtraBold", sans-serif;
-    --font-anton-regular: "Anton-Regular";
-    --font-arvo-bold: "Arvo-Bold";
-    --color-latar: #f3f4f6;
-    --color-teks: #374151; 
-    --color-teks-samping: #6b7280;
-    --color-garis: #e5e7eb; 
-    --color-hijau: #00B074; 
-    --color-merah: #ef4444; 
-    --color-biru: #3b82f6;
-    --color-kuning: #f59e0b;
-
-}
-@font-face {
+/* Remove unused Pacifico font declaration if not used */
+/* @font-face {
     font-family: 'Pacifico';
     src: url();
-}
+} */
 
+/* Apply default font to body */
 body {
-    @apply font-barlow;
-
+    font-family: 'Poppins', sans-serif;
+    /* Changed to Poppins for a more modern feel */
+    @apply text-gray-800;
+    /* Default text color */
+    overflow: hidden;
+    height: 100%;
 }
 
+/* Custom Utilities (if needed, directly in config or here) */
+/* This is where you would typically define your theme values if not using JIT mode.
+   For JIT, you mostly define them in tailwind.config.js */
+
+/* Example: Custom utility for consistent max-width */
+.max-w-screen-xl {
+    max-width: 1280px;
+    /* Adjust as needed for your desired maximum width */
+}
+
+/* Optional: Keyframes for subtle animations */
+@keyframes fadeInFromBottom {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    animation: fadeInFromBottom 0.8s ease-out forwards;
+}
