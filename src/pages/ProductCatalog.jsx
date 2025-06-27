@@ -1,14 +1,16 @@
-import React, { useState } from 'react';
-import obatData from '../data/obat.json';
+import React, { useState, useEffect } from 'react';
 import { FaHeadSideVirus, FaEyeDropper } from "react-icons/fa";
 import { GiMedicines, GiStomach } from "react-icons/gi";
 import { MdOutlineLocalFireDepartment } from "react-icons/md";
 import { Link } from 'react-router-dom';
+import { supabase } from '../supabaseClient';  // Ensure the Supabase client is set up
 
 const ProductCatalog = () => {
+  const [products, setProducts] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('Semua');
   const [searchTerm, setSearchTerm] = useState('');
 
+  // Categories for filtering products (assuming these categories match the ones in your Supabase database)
   const categories = [
     { label: 'Semua', icon: null },
     { label: 'Kepala', icon: <FaHeadSideVirus className="text-xl mr-2" /> },
@@ -18,12 +20,30 @@ const ProductCatalog = () => {
     { label: 'Pencernaan', icon: <GiStomach className="text-xl mr-2" /> },
   ];
 
-  // Filter by category and search term
-  const filteredProducts = obatData.filter((product) => {
-    const matchCategory =
-      selectedCategory === 'Semua' || product.category === selectedCategory;
+  // Fetch products from Supabase when the component mounts
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const { data, error } = await supabase.from('obat').select('*');
+        if (error) {
+          console.error('Error fetching products:', error);
+        } else {
+          setProducts(data);  // Store the fetched data in the state
+        }
+      } catch (err) {
+        console.error('Unexpected error:', err);
+      }
+    };
 
-    const matchSearch = product.name
+    fetchProducts();
+  }, []);  // Run only once when the component mounts
+
+  // Filter products based on category and search term
+  const filteredProducts = products.filter((product) => {
+    const matchCategory =
+      selectedCategory === 'Semua' || product.id_kategori === selectedCategory;
+
+    const matchSearch = product.nama_obat
       .toLowerCase()
       .includes(searchTerm.toLowerCase());
 
@@ -70,15 +90,16 @@ const ProductCatalog = () => {
               className="bg-white border border-gray-200 p-4 rounded-xl shadow-md flex flex-col items-center text-center hover:shadow-lg transition"
             >
               <img
-                src={product.imageUrl}
-                alt={product.name}
+                src={product.image_url || 'https://via.placeholder.com/150'}
+                alt={product.nama_obat}
                 className="w-full h-40 object-contain mb-4"
               />
+              {/* Use NIE in the link */}
               <Link
-                to={`/Product/${product.slug}`}
+                to={`/Product/${product.NIE}`}  // Use NIE for the product link
                 className="text-md font-semibold text-green-600 hover:underline"
               >
-                {product.name}
+                {product.nama_obat}
               </Link>
               <button className="mt-4 px-5 py-2 bg-green-600 text-white rounded-md hover:bg-green-700 transition">
                 Add to Cart
