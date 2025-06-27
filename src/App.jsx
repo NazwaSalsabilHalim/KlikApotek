@@ -9,8 +9,7 @@ const DashboardGuest = React.lazy(() => import("./pages/DashboardGuest"))
 const DashboardAdmin = React.lazy(() => import("./pages/DashboardAdmin"))
 const AuthLayout = React.lazy(() => import("./layouts/AuthLayout"))
 
-const ProductCatalog = React.lazy(() => import("./pages/ProductCatalog"))
-const ProductDetail = React.lazy(() => import("./pages/ProductDetail"))
+
 const Keranjang = React.lazy(() => import ('./pages/Keranjang'));
 
 const ProductCatalog = React.lazy(() => import ("./pages/ProductCatalog"))
@@ -97,24 +96,8 @@ function App() {
 
 
   )
-    <Suspense fallback={<div>Loading...</div>}>
-      <Routes>
-        <Route element={<GuestLayout />}>
-          <Route path="/" element={<DashboardGuest />} />
-          <Route path="/Admin" element={<DashboardAdmin />} />
-          <Route path="/Product" element={<ProductCatalog />} />
-          <Route path="/ContactUs" element={<HubungiKami />} />
-          
-          {/* Corrected the route definition */}
-          <Route path="/product/:nie" element={<ProductDetail />} />
-        </Route>
-
-        <Route path="/LoginGuest" element={<LoginUser />} />
-        <Route path="/DaftarAkun" element={<DaftarAkunUser />} />
-        <Route path="/Confirmation" element={<WaitingForConfirmation />} />
-      </Routes>
-    </Suspense>
-  );
+   
+  
 
 }
 
