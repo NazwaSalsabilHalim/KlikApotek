@@ -12,6 +12,7 @@ const ProductCatalog = React.lazy(() => import("./pages/ProductCatalog"));
 const HubungiKami = React.lazy(() => import("./pages/HubungiKami"));
 const ProductDetail = React.lazy(() => import("./pages/ProductDetail"));
 const HistoryPemesanan = React.lazy(() => import("./pages/HistoryPemesanan"));
+const TambahObat = React.lazy(() => import("./pages/TambahObat"));
 
 // Layouts
 const GuestLayout = React.lazy(() => import("./layouts/GuestLayout"));
@@ -25,6 +26,7 @@ function App() {
         <Route element={<GuestLayout />}>
           <Route path="/" element={<DashboardGuest />} />
           <Route path="/Admin" element={<DashboardAdmin />} />
+          <Route path="/tambah" element={<TambahObat />} />
           <Route path="/Product" element={<ProductCatalog />} />
           <Route path="/ContactUs" element={<HubungiKami />} />
           <Route path="/HistoryPemesanan" element={<HistoryPemesanan />} />

@@ -1,58 +1,103 @@
-import React from 'react';
-import { FaUser, FaShoppingCart } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { LayoutDashboard, ListOrdered, Edit3, Trash2, PlusCircle } from "lucide-react";
+
+const chartData = [
+  { name: "Jan", sales: 4000 },
+  { name: "Feb", sales: 3000 },
+  { name: "Mar", sales: 5000 },
+  { name: "Apr", sales: 4780 },
+  { name: "Mei", sales: 5890 },
+  { name: "Jun", sales: 4390 }
+];
+
+const medicineData = [
+  { id: 1, name: "Paracetamol", price: 6000, stock: 120 },
+  { id: 2, name: "Betadine", price: 10000, stock: 80 }
+];
 
 export default function DashboardAdmin() {
+  const [activeMenu, setActiveMenu] = useState("dashboard");
+
   return (
-    <div className="min-h-screen bg-gray-100 font-sans">
-      {/* Header */}
-      <header className="bg-white shadow px-6 py-4 flex items-center justify-between">
-        <div className="text-green-600 text-2xl font-bold">
-          KlikApotek - Admin
-        </div>
-
-        <div className="flex-grow mx-8 max-w-md w-full">
-          <input
-            type="text"
-            placeholder="Cari obat, produk medis..."
-            className="w-full px-4 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring focus:border-green-400"
-          />
-        </div>
-
-        <div className="flex items-center space-x-6">
-          <FaUser className="text-gray-600 text-lg cursor-pointer" />
-          <FaShoppingCart className="text-gray-600 text-lg cursor-pointer" />
-        </div>
-
-        <nav className="ml-10 space-x-6 hidden md:flex">
-          <button className="text-gray-700 hover:text-green-600">Beranda</button>
-          <button className="text-gray-700 hover:text-green-600">Tentang Kami</button>
-          <Link to="/katalog">
-            <button className="text-gray-700 hover:text-green-600">Katalog Produk</button>
-          </Link>
-          <button className="text-gray-700 hover:text-green-600">Hubungi Kami</button>
-        </nav>
-      </header>
-
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-green-600 to-green-500 text-white px-6 py-20 flex flex-col-reverse md:flex-row 
-      items-center justify-between">
-        <div className="text-center md:text-left md:w-1/2">
-          <h1 className="text-4xl font-extrabold mb-4">Selamat datang, Admin!</h1>
-          <p className="text-lg mb-6">Silakan login untuk mengelola sistem KlikApotek.</p>
-          <button className="bg-white text-green-600 font-semibold py-2 px-6 rounded-full shadow hover:bg-gray-100 transition">
-            Sini login dulu
+    <div className="flex min-h-screen">
+      {/* Sidebar */}
+      <aside className="w-64 bg-green-700 text-white p-6 shadow-md flex flex-col">
+        <h2 className="text-2xl font-bold mb-10">KlikApotek Admin</h2>
+        <nav className="space-y-4">
+          <button onClick={() => setActiveMenu("dashboard")} className={`w-full text-left flex items-center gap-2 px-3 py-2 rounded transition ${activeMenu === "dashboard" ? "bg-green-800" : "hover:bg-green-800"}`}>
+            <LayoutDashboard className="w-5 h-5" />
+            <span className="font-medium">Dashboard</span>
           </button>
-        </div>
+          <button onClick={() => setActiveMenu("obat")} className={`w-full text-left flex items-center gap-2 px-3 py-2 rounded transition ${activeMenu === "obat" ? "bg-green-800" : "hover:bg-green-800"}`}>
+            <ListOrdered className="w-5 h-5" />
+            <span className="font-medium">Data Obat</span>
+          </button>
+        </nav>
+      </aside>
 
-        <div className="md:w-1/2 mb-10 md:mb-0">
-          <img
-            src="/img/Apoteker.png"
-            alt="Admin Illustration"
-            className="w-full h-auto max-w-md mx-auto drop-shadow-xl rounded-lg"
-          />
-        </div>
-      </section>
+      {/* Main Content */}
+      <main className="flex-1 bg-gray-100 p-10">
+        {activeMenu === "dashboard" && (
+          <>
+            <h1 className="text-3xl font-bold text-gray-800 mb-6">Ringkasan Penjualan</h1>
+            <div className="bg-white rounded-2xl shadow-lg p-6">
+              <ResponsiveContainer width="100%" height={300}>
+                <BarChart data={chartData}>
+                  <XAxis dataKey="name" stroke="#4B5563" />
+                  <YAxis stroke="#4B5563" />
+                  <Tooltip />
+                  <Bar dataKey="sales" fill="#10B981" radius={[6, 6, 0, 0]} />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </>
+        )}
+
+        {activeMenu === "obat" && (
+          <>
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-2xl font-bold text-gray-800">Manajemen Obat</h2>
+              <Link
+                to="/tambah"
+                className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded flex items-center gap-2"
+              >
+                <PlusCircle className="w-5 h-5" /> Tambah Obat
+              </Link>
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-left bg-white rounded-xl shadow-md">
+                <thead className="bg-green-600 text-white">
+                  <tr>
+                    <th className="p-4">Nama Obat</th>
+                    <th className="p-4">Harga</th>
+                    <th className="p-4">Stok</th>
+                    <th className="p-4">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {medicineData.map((med) => (
+                    <tr key={med.id} className="border-b hover:bg-gray-100">
+                      <td className="p-4">{med.name}</td>
+                      <td className="p-4">Rp{med.price.toLocaleString()}</td>
+                      <td className="p-4">{med.stock}</td>
+                      <td className="p-4 flex gap-2">
+                        <button className="bg-yellow-400 text-white px-3 py-1 rounded hover:bg-yellow-500 flex items-center gap-1">
+                          <Edit3 className="w-4 h-4" /> Edit
+                        </button>
+                        <button className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 flex items-center gap-1">
+                          <Trash2 className="w-4 h-4" /> Hapus
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </main>
     </div>
   );
 }
