@@ -1,6 +1,12 @@
+
 import React from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom'; // Import useNavigate
 import obatData from '../data/obat.json';
+
+import React, { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { supabase } from '../supabaseClient'; // Ensure correct path to your Supabase client
+
 import {
   CalendarDays,
   PackageCheck,
@@ -10,6 +16,7 @@ import {
   Pill,
   FileText,
 } from 'lucide-react';
+
 import { BsFillBagCheckFill } from "react-icons/bs";
 
 const ProductDetail = () => {
@@ -29,6 +36,63 @@ const ProductDetail = () => {
       </div>
     );
   }
+
+import { BsFillBagCheckFill } from "react-icons/bs"; // For Add to Cart button icon
+
+const ProductDetail = () => {
+  const { nie } = useParams();  // Get NIE from the URL
+  const [product, setProduct] = useState(null);
+  const [relatedProducts, setRelatedProducts] = useState([]); // State for related products
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchProduct = async () => {
+      try {
+        // Fetch the product from Supabase using NIE
+        const { data, error } = await supabase
+          .from('obat')
+          .select('*')
+          .eq('NIE', nie)  // Match the NIE value from the URL
+          .single();  // We expect only one product to match the NIE
+
+        if (error) {
+          console.error('Error fetching product:', error.message);
+          setError('Produk tidak ditemukan');
+          return;
+        }
+
+        setProduct(data);  // Set the product data returned from Supabase
+
+        // Fetch related products from the same category (excluding the current product)
+        const { data: relatedData, error: relatedError } = await supabase
+          .from('obat')
+          .select('*')
+          .eq('category', data.category)  // Get products from the same category
+          .neq('NIE', nie);  // Exclude the current product
+
+        if (relatedError) {
+          console.error('Error fetching related products:', relatedError.message);
+        } else {
+          console.log('Related products:', relatedData); // Log related products to inspect
+          setRelatedProducts(relatedData);  // Set the related products
+        }
+
+      } catch (err) {
+        console.error('Unexpected error:', err);
+        setError('Unexpected error occurred');
+      } finally {
+        setLoading(false);  // Stop loading after the operation is completed
+      }
+    };
+
+    fetchProduct();  // Call the function to fetch product data
+  }, [nie]);  // Re-run effect when NIE changes
+
+  if (loading) return <div className="text-center text-gray-500 p-4">Loading...</div>;  // Show loading message while fetching data
+  if (error) return <div className="text-center text-red-500">{error}</div>;  // Show error message if there's an error
+  if (!product) return <div className="text-center text-gray-500">Product not found.</div>;  // Show if no product found
+
 
   // Produk lain dengan kategori yang sama, tidak termasuk produk saat ini
   const relatedProducts = obatData.filter(
@@ -50,12 +114,18 @@ const ProductDetail = () => {
       {/* Gambar & Info Singkat */}
       <div className="grid md:grid-cols-2 gap-10 bg-white shadow-2xl rounded-3xl p-8 mb-12 border border-gray-100">
         <img
+
           src={product.imageUrl}
           alt={product.name}
+
+          src={product.image_url || 'path/to/fallback/image.jpg'}  // Fallback image if image_url is missing
+          alt={product.nama_obat}
+
           className="w-full h-96 object-contain rounded-2xl border border-gray-200 p-4 bg-white shadow-inner"
         />
         <div className="flex flex-col justify-between">
           <div className="space-y-5">
+
             <h1 className="text-4xl lg:text-5xl font-extrabold text-green-800 leading-tight">{product.name}</h1>
             <p className="text-3xl font-bold text-gray-900">
               {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(product.price)}
@@ -65,6 +135,14 @@ const ProductDetail = () => {
               onClick={handleAddToCartClick} // Just navigate now
               className="bg-green-600 hover:bg-green-700 text-white text-lg font-semibold py-3 px-8 rounded-xl shadow-lg transition-all transform hover:scale-105 flex items-center gap-3"
             >
+
+            <h1 className="text-4xl lg:text-5xl font-extrabold text-green-800 leading-tight">{product.nama_obat}</h1>
+            <p className="text-3xl font-bold text-gray-900">
+              {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(product.harga)}
+            </p>
+
+            <button className="bg-green-600 hover:bg-green-700 text-white text-lg font-semibold py-3 px-8 rounded-xl shadow-lg transition-all transform hover:scale-105 flex items-center gap-3">
+
               <BsFillBagCheckFill className="text-xl" />
               Tambahkan ke Keranjang
             </button>
@@ -78,7 +156,11 @@ const ProductDetail = () => {
               </div>
               <div className="flex items-center gap-2">
                 <CalendarDays className="w-5 h-5 text-green-600" />
+
                 <span>Tanggal Terbit: 24 Desember 2023</span>
+
+                <span>Tanggal Terbit: {product.date_published}</span> {/* Static date, consider making it dynamic */}
+
               </div>
             </div>
           </div>
@@ -93,7 +175,11 @@ const ProductDetail = () => {
             <Divider />
             <Section icon={<Pill className="text-green-600 w-6 h-6" />} title="Dosis" content={product.dosis} />
             <Divider />
+
             <Section icon={<FileText className="text-green-600 w-6 h-6" />} title="Nomor Izin Edar (NIE)" content={product.nie} />
+
+            <Section icon={<FileText className="text-green-600 w-6 h-6" />} title="Nomor Izin Edar (NIE)" content={product.NIE} />
+
           </div>
         </div>
       </div>
@@ -105,6 +191,7 @@ const ProductDetail = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7">
             {relatedProducts.map((item) => (
               <Link
+
                 to={`/Product/${item.slug}`}
                 key={item.slug}
                 className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1"
@@ -119,6 +206,19 @@ const ProductDetail = () => {
                   <p className="text-sm text-gray-600">{item.category}</p>
                   <p className="text-md font-semibold text-gray-800">
                     {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(item.price)}
+
+                to={`/Product/${item.NIE}`} key={item.NIE}
+                className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-1">
+                <img
+                  src={item.image_url || 'path/to/fallback/image.jpg'}  // Fallback image if image_url is missing
+                  alt={item.nama_obat}
+                  className="w-full h-48 object-contain bg-gray-50 p-5 border-b border-gray-100"/>
+                <div className="p-5 space-y-2">
+                  <h3 className="text-lg font-bold text-green-700">{item.nama_obat}</h3>
+                  <p className="text-sm text-gray-600">{item.category}</p>
+                  <p className="text-md font-semibold text-gray-800">
+                    {new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(item.harga)}
+
                   </p>
                 </div>
               </Link>
@@ -137,7 +237,11 @@ const Section = ({ title, content, icon }) => (
       {icon}
       <h2 className="text-xl font-bold text-green-700">{title}</h2>
     </div>
+
     <p className="text-md text-gray-800 leading-relaxed pl-9">
+
+    <p className="text-md text-gray-800 leading-relaxed pl-9"> {/* Added padding to align with icon */}
+
       {content || <span className="text-gray-400 italic">Informasi belum tersedia</span>}
     </p>
   </div>
@@ -146,4 +250,8 @@ const Section = ({ title, content, icon }) => (
 // Garis pemisah
 const Divider = () => <hr className="border-t border-gray-200" />;
 
+
 export default ProductDetail;
+
+export default ProductDetail;
+

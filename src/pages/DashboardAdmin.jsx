@@ -35,7 +35,8 @@ export default function DashboardAdmin() {
       </header>
 
       {/* Hero Section */}
-      <section className="bg-gradient-to-r from-green-600 to-green-500 text-white px-6 py-20 flex flex-col-reverse md:flex-row items-center justify-between">
+      <section className="bg-gradient-to-r from-green-600 to-green-500 text-white px-6 py-20 flex flex-col-reverse md:flex-row 
+      items-center justify-between">
         <div className="text-center md:text-left md:w-1/2">
           <h1 className="text-4xl font-extrabold mb-4">Selamat datang, Admin!</h1>
           <p className="text-lg mb-6">Silakan login untuk mengelola sistem KlikApotek.</p>
