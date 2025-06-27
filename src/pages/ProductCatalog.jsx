@@ -1,15 +1,32 @@
 import React, { useState } from 'react';
+
+
+import { Link, useNavigate } from 'react-router-dom';
+
 import obatData from '../data/obat.json';
 import { FaHeadSideVirus, FaEyeDropper } from "react-icons/fa";
 import { GiMedicines, GiStomach } from "react-icons/gi";
 import { MdOutlineLocalFireDepartment } from "react-icons/md";
 import { BsFillBagCheckFill } from "react-icons/bs";
+
+
+import { BsFillBagCheckFill } from "react-icons/bs";
 import { Link, useNavigate } from 'react-router-dom'; // Import useNavigate
+
+
+import { Link } from 'react-router-dom';
+import { supabase } from '../supabaseClient';  // Ensure the Supabase client is set up
+
+
 
 const ProductCatalog = () => {
   const [selectedCategory, setSelectedCategory] = useState('Semua');
   const [searchTerm, setSearchTerm] = useState('');
+
+  const navigate = useNavigate();
+
   const navigate = useNavigate(); // Initialize navigate
+
 
   const categories = [
     { label: 'Semua', icon: null },
@@ -20,7 +37,11 @@ const ProductCatalog = () => {
     { label: 'Pencernaan', icon: <GiStomach className="text-xl mr-2" /> },
   ];
 
+
   // Filter by category and search term
+
+  // Filter produk berdasarkan kategori & pencarian
+
   const filteredProducts = obatData.filter((product) => {
     const matchCategory =
       selectedCategory === 'Semua' || product.category === selectedCategory;
@@ -32,9 +53,15 @@ const ProductCatalog = () => {
     return matchCategory && matchSearch;
   });
 
+
+  // Handle klik tombol keranjang (sementara hanya redirect)
+  const handleAddToCartClick = () => {
+    navigate('/keranjang');
+
   // Handle Add to Cart (now just navigates)
   const handleAddToCartClick = () => {
     navigate('/keranjang'); // Redirect to Keranjang page
+
   };
 
   return (
@@ -53,7 +80,11 @@ const ProductCatalog = () => {
         />
       </header>
 
+
+      {/* Filter Kategori */}
+
       {/* Category Filter */}
+
       <div className="max-w-screen-xl mx-auto mt-6 flex flex-wrap justify-center gap-3 md:gap-4 mb-10">
         {categories.map((cat, idx) => (
           <button
@@ -71,7 +102,11 @@ const ProductCatalog = () => {
         ))}
       </div>
 
+
+      {/* Grid Produk */}
+
       {/* Product Grid */}
+
       <div className="max-w-screen-xl mx-auto mt-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
         {filteredProducts.length > 0 ? (
           filteredProducts.map((product, index) => (
@@ -83,16 +118,44 @@ const ProductCatalog = () => {
                 src={product.imageUrl}
                 alt={product.name}
                 className="w-full h-48 object-contain mb-5"
+
+
+
+                src={product.imageUrl}
+                alt={product.name}
+                className="w-full h-48 object-contain mb-5"
+
+                src={product.image_url || 'https://via.placeholder.com/150'}
+                alt={product.nama_obat}
+                className="w-full h-40 object-contain mb-4"
+
+
+
               />
               <Link
                 to={`/Product/${product.slug}`}
                 className="text-lg font-bold text-green-700 hover:text-green-800 hover:underline mb-2"
+
+
+
+                to={`/Product/${product.slug}`}
+                className="text-lg font-bold text-green-700 hover:text-green-800 hover:underline mb-2"
+
+                to={`/Product/${product.NIE}`}  // Use NIE for the product link
+                className="text-md font-semibold text-green-600 hover:underline"
+
+
+
               >
                 {product.name}
               </Link>
               <p className="text-gray-600 mb-4 text-sm">{product.category}</p>
               <button
+
+                onClick={handleAddToCartClick}
+
                 onClick={handleAddToCartClick} // Just navigate now
+
                 className="mt-auto px-6 py-2.5 bg-green-600 text-white rounded-lg hover:bg-green-700 transition text-sm font-medium flex items-center gap-2"
               >
                 <BsFillBagCheckFill className="text-lg" />
