@@ -12,6 +12,7 @@ const ProductCatalog = React.lazy(() => import("./pages/ProductCatalog"));
 const HubungiKami = React.lazy(() => import("./pages/HubungiKami"));
 const ProductDetail = React.lazy(() => import("./pages/ProductDetail"));
 const HistoryPemesanan = React.lazy(() => import("./pages/HistoryPemesanan"));
+const Profile = React.lazy(() => import ("./pages/Keranjang"));
 
 // Layouts
 const GuestLayout = React.lazy(() => import("./layouts/GuestLayout"));
