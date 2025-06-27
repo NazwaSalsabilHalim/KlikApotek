@@ -4,86 +4,74 @@
 
 /* Font Definitions */
 @font-face {
-    font-family: 'Barlow';
-    src: url('/fonts/Barlow-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-display: swap;
+  font-family: 'Barlow';
+  src: url('/fonts/Barlow-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Barlow-ExtraBold';
-    src: url('/fonts/Barlow-ExtraBold.ttf') format('truetype');
-    font-weight: 800;
-    font-display: swap;
+  font-family: 'Barlow-ExtraBold';
+  src: url('/fonts/Barlow-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Poppins';
-    src: url('/fonts/Poppins-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-display: swap;
+  font-family: 'Poppins';
+  src: url('/fonts/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: 'Poppins-ExtraBold';
-    src: url('/fonts/Poppins-ExtraBold.ttf') format('truetype');
-    font-weight: 800;
-    font-display: swap;
+  font-family: 'Poppins-ExtraBold';
+  src: url('/fonts/Poppins-ExtraBold.ttf') format('truetype');
+  font-weight: 800;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "Anton-Regular";
-    src: url('/fonts/Anton-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-display: swap;
+  font-family: "Anton-Regular";
+  src: url('/fonts/Anton-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
 }
 
 @font-face {
-    font-family: "Arvo-Bold";
-    src: url('/fonts/Arvo-Bold.ttf') format('truetype');
-    font-weight: 700;
-    font-display: swap;
+  font-family: "Arvo-Bold";
+  src: url('/fonts/Arvo-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
 }
 
-/* Remove unused Pacifico font declaration if not used */
-/* @font-face {
-    font-family: 'Pacifico';
-    src: url();
-} */
-
-/* Apply default font to body */
-body {
+/* ✅ Perbaikan utama: gunakan @layer base */
+@layer base {
+  body {
     font-family: 'Poppins', sans-serif;
-    /* Changed to Poppins for a more modern feel */
-    @apply text-gray-800;
-    /* Default text color */
+    color: #1F2937; /* ini adalah warna text-gray-800 */
     overflow: hidden;
     height: 100%;
+  }
 }
 
-/* Custom Utilities (if needed, directly in config or here) */
-/* This is where you would typically define your theme values if not using JIT mode.
-   For JIT, you mostly define them in tailwind.config.js */
-
-/* Example: Custom utility for consistent max-width */
+/* Custom Utility */
 .max-w-screen-xl {
-    max-width: 1280px;
-    /* Adjust as needed for your desired maximum width */
+  max-width: 1280px;
 }
 
-/* Optional: Keyframes for subtle animations */
+/* Animation */
 @keyframes fadeInFromBottom {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .animate-fade-in-up {
-    animation: fadeInFromBottom 0.8s ease-out forwards;
+  animation: fadeInFromBottom 0.8s ease-out forwards;
 }
