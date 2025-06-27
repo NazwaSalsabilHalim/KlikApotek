@@ -10,11 +10,9 @@ const DashboardGuest = React.lazy(() => import("./pages/DashboardGuest"))
 const DashboardAdmin = React.lazy(() => import("./pages/DashboardAdmin"))
 const AuthLayout = React.lazy(() => import("./layouts/AuthLayout"))
 const ProductCatalog = React.lazy(() => import ("./pages/ProductCatalog"))
-
 const HubungiKami = React.lazy(() => import ("./pages/HubungiKami"))
-
 const ProductDetail = React.lazy(() => import ("./pages/ProductDetail"))
-
+const HistoryPemesanan = React.lazy(() => import ("./pages/HistoryPemesanan"))
 const GuestLayout = React.lazy(() => import("./layouts/GuestLayout"))
 function App() {
   return (
@@ -24,9 +22,8 @@ function App() {
                   <Route path="/" element={<DashboardGuest />} />
                   <Route path="/Admin" element={<DashboardAdmin />} />
                   <Route path="/Product" element={<ProductCatalog />} />
- 
                   <Route path="/ContactUs" element={<HubungiKami />} />
-
+                  <Route path="/HistoryPemesanan" element={<HistoryPemesanan />} />
                   <Route path="/Product/:slug" element={<ProductDetail />} />
  
                   {/* <Route path="/orders" element={<Orders />} />

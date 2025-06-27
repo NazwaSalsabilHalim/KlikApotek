@@ -15,6 +15,7 @@ const HeaderGuest = () => {
         <a href="/Product" className="text-black-700">Produk</a>
         <a href="#Ulasan" className="text-black-700">Ulasan</a>
         <a href="#Artikel" className="text-black-700">Artikel</a>
+        <a href="/HistoryPemesanan" className="text-black-700">HistoryPemesanan</a>
       </nav>
     </header>
   );

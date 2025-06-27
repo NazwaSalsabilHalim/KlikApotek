@@ -6,14 +6,15 @@ export default function DashboardPembeli() {
   return (
     <div className="min-h-screen bg-gray-50">
       <section className="bg-green-50 py-12 px-6 md:px-16 flex flex-col md:flex-row items-center justify-between rounded-xl shadow-md">
-        
+
         {/* Hero Section Content */}
-        <div className="max-w-xl mb-8 md:mb-0">
+        <div className="max-w-xl md:mb-0 mr-0 md:mr-0 lg:mr-0"> {/* Hapus mb-8, pastikan tidak ada margin kanan yang tidak diinginkan */}
           <h2 className="text-3xl font-extrabold text-green-900 mb-4 leading-snug">
             “Solusi Mudah & Aman untuk Kebutuhan Obat Anda”
           </h2>
-          <p className="text-black-700 mb-6">
+          <p className="text-black-700 mb-6" style={{ textAlign: 'justify' }}>
             KlikApotek adalah platform apotek digital yang menghadirkan kemudahan dalam membeli obat dan produk kesehatan secara online.
+            Tak perlu lagi antre atau khawatir kehabisan stok, semua kebutuhan kesehatan Anda kini hanya dalam genggaman, kapan pun dan di mana pun.**
             Kami berkomitmen memberikan layanan cepat, produk terpercaya, dan pengalaman berbelanja yang nyaman di mana pun Anda berada.
           </p>
           <a
@@ -24,7 +25,7 @@ export default function DashboardPembeli() {
         </div>
 
         {/* Ilustrasi */}
-        <div className="w-full md:w-1/2 flex justify-center">
+        <div className="w-full md:w-1/2 flex justify-center ml-0 md:ml-0 lg:ml-0"> {/* Pastikan tidak ada margin kiri yang tidak diinginkan */}
           <img
             src="/img/bg.png" // Ganti dengan gambar kapsul seperti yang kamu lampirkan
             alt="Ilustrasi Edukasi Kesehatan"
@@ -35,7 +36,7 @@ export default function DashboardPembeli() {
 
       {/* Tentang Kami */}
       <section id="about" className="py-20 px-6 md:px-16 bg-white flex flex-col md:flex-row items-center justify-center">
-        <div className="flex-shrink-0 md:pr-8"> 
+        <div className="flex-shrink-0 md:pr-8">
 
           <img
             src="/img/Pills.jpg"
@@ -144,7 +145,7 @@ export default function DashboardPembeli() {
       </section>
 
       {/* Ulasan Section */}
-      <section  id="Ulasan" className="bg-gray-50 py-16 px-6 md:px-16 text-center">
+      <section id="Ulasan" className="bg-gray-50 py-16 px-6 md:px-16 text-center">
         <h2 className="text-3xl font-extrabold text-gray-800 mb-12">Ulasan Pengguna KlikApotek</h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
@@ -216,7 +217,7 @@ export default function DashboardPembeli() {
       </section>
 
       {/* Blog & News Section */}
-      <section  id="Artikel" className="py-16 px-6 md:px-16 bg-gray-50 text-gray-800">
+      <section id="Artikel" className="py-16 px-6 md:px-16 bg-gray-50 text-gray-800">
         <h2 className="text-3xl font-extrabold text-center mb-12">Our Latest News & Blogs</h2>
 
         <div className="grid md:grid-cols-3 gap-8">
