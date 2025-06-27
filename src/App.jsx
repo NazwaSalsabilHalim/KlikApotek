@@ -12,14 +12,24 @@ const ProductCatalog = React.lazy(() => import ("./pages/ProductCatalog"))
 const HubungiKami = React.lazy(() => import ("./pages/HubungiKami"))
 const ProductDetail = React.lazy(() => import ("./pages/ProductDetail"))
 <<<<<<< HEAD
+<<<<<<< HEAD
 const HistoryPemesanan = React.lazy(() => import ("./pages/HistoryPemesanan"))
 =======
 >>>>>>> dffc6fe50879b7c7af6adde7bffd03d50664c125
+=======
+
+const HistoryPemesanan = React.lazy(() => import ("./pages/HistoryPemesanan"))
+
+>>>>>>> 083722e69fbf5ba7b8e08cf17cb23b18b39a0c63
 const GuestLayout = React.lazy(() => import("./layouts/GuestLayout"))
 
 function App() {
   return (
 <<<<<<< HEAD
+<<<<<<< HEAD
+=======
+
+>>>>>>> 083722e69fbf5ba7b8e08cf17cb23b18b39a0c63
         //  <Suspense fallback={<Loading />}>
               <Routes>
                 <Route element={<GuestLayout/>}>
@@ -29,7 +39,7 @@ function App() {
                   <Route path="/Product" element={<ProductCatalog />} />
                   <Route path="/ContactUs" element={<HubungiKami />} />
                   <Route path="/HistoryPemesanan" element={<HistoryPemesanan />} />
-                  <Route path="/Product/:slug" element={<ProductDetail />} />
+                  <Route path="/Product/:nie" element={<ProductDetail />} />
  
                   {/* <Route path="/orders" element={<Orders />} />
                   <Route path="/customers" element={<Customers />} />
@@ -77,7 +87,10 @@ function App() {
             
 
   )
+<<<<<<< HEAD
 =======
+=======
+>>>>>>> 083722e69fbf5ba7b8e08cf17cb23b18b39a0c63
     <Suspense fallback={<div>Loading...</div>}>
       <Routes>
         <Route element={<GuestLayout />}>
@@ -96,7 +109,11 @@ function App() {
       </Routes>
     </Suspense>
   );
+<<<<<<< HEAD
 >>>>>>> dffc6fe50879b7c7af6adde7bffd03d50664c125
+=======
+
+>>>>>>> 083722e69fbf5ba7b8e08cf17cb23b18b39a0c63
 }
 
 export default App;
