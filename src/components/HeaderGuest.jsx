@@ -1,34 +1,58 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { supabase } from '../supabaseClient';  // Make sure to import the Supabase client
+import { supabase } from '../supabaseClient';  // Import Supabase client
 
 const HeaderGuest = () => {
   const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true); // Loading state
   const [dropdownOpen, setDropdownOpen] = useState(false); // State for toggling dropdown
   const dropdownRef = useRef(null); // Reference for dropdown menu
 
-  // Check the user status on page load and whenever the user logs in/out
+  // Fetch session and user status on page load and whenever the user logs in/out
   useEffect(() => {
     const fetchSession = async () => {
-      const { data: session } = await supabase.auth.getSession();  // Use getSession instead of session()
-      setUser(session?.user);
+      const { data: session, error } = await supabase.auth.getSession();
 
-      // Subscribe to session changes
+      if (error) {
+        console.error('Error fetching session:', error.message);
+        setUser(null);
+        setLoading(false); // Set loading to false if session fetch fails
+        return;
+      }
+
+      // Log session for debugging
+      console.log('Session fetched:', session);
+
+      if (session?.user) {
+        setUser(session.user); // Set user if session is available
+      } else {
+        setUser(null); // Reset user if session is not available
+      }
+
+      // Subscribe to session changes (e.g., login/logout)
       const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
-        setUser(session?.user);
+        if (session?.user) {
+          setUser(session.user);
+          console.log('Updated User from session:', session?.user);
+        } else {
+          setUser(null); // Reset user state when logged out
+          console.log('User logged out');
+        }
       });
 
+      setLoading(false); // Stop loading after session data is fetched
+
       return () => {
-        authListener?.unsubscribe();
+        authListener?.unsubscribe(); // Clean up the listener when the component is unmounted
       };
     };
 
-    fetchSession();
+    fetchSession(); // Fetch session when the component is mounted
   }, []);
 
   const handleLogout = async () => {
     await supabase.auth.signOut(); // Sign out the user
-    setUser(null);  // Reset the user state
+    setUser(null); // Reset the user state
     setDropdownOpen(false); // Close the dropdown on logout
   };
 
@@ -47,7 +71,11 @@ const HeaderGuest = () => {
   }, []);
 
   // Extract username from email (take only alphabetic characters before any number)
-  const username = user ? user.email.split('@')[0].replace(/[^a-zA-Z].*/, '') : '';
+  const username = user ? user.user_metadata?.name || user.email.split('@')[0] : '';
+
+  if (loading) {
+    return <div>Loading...</div>;  // Show loading message until session is fetched
+  }
 
   return (
     <header className="bg-white shadow-md px-10 flex items-center justify-between sticky top-0 z-50">
@@ -73,7 +101,7 @@ const HeaderGuest = () => {
           {/* Profile icon and dropdown menu */}
           <div className="relative" ref={dropdownRef}>
             <img
-              src={`https://www.gravatar.com/avatar/${user.email}?d=mp&s=30`} // Gravatar URL (replace with user's custom image if available)
+              src={user?.user_metadata?.avatar_url || `https://www.gravatar.com/avatar/${user.email}?d=mp&s=30`} // Gravatar URL (replace with user's custom image if available)
               alt="Profile"
               className="w-8 h-8 rounded-full cursor-pointer"
               onClick={() => setDropdownOpen(!dropdownOpen)} // Toggle dropdown on click
