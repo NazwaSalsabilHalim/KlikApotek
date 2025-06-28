@@ -12,7 +12,7 @@ const ProductCatalog = React.lazy(() => import ("./pages/ProductCatalog"))
 const HubungiKami = React.lazy(() => import ("./pages/HubungiKami"))
 const ProductDetail = React.lazy(() => import ("./pages/ProductDetail"))
 const GuestLayout = React.lazy(() => import("./layouts/GuestLayout"))
-
+const Keranjang = React.lazy(() => import ("./pages/Keranjang"));
 function App() {
   return (
     <Suspense fallback={<div>Loading...</div>}>
@@ -22,7 +22,7 @@ function App() {
           <Route path="/Admin" element={<DashboardAdmin />} />
           <Route path="/Product" element={<ProductCatalog />} />
           <Route path="/ContactUs" element={<HubungiKami />} />
-          
+          <Route path="/Keranjang" element={<Keranjang />} />
           {/* Corrected the route definition */}
           <Route path="/product/:nie" element={<ProductDetail />} />
         </Route>
