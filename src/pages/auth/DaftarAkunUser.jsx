@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { supabase } from '../../supabaseClient'; // Correct import for named export
+import { supabase } from '../../supabaseClient'; // Correct import for Supabase client
 import { useNavigate } from 'react-router-dom';
 
 export default function DaftarAkunUser() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
+  const [username, setUsername] = useState(''); // New state for username
   const [errorMessage, setErrorMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -56,6 +57,13 @@ export default function DaftarAkunUser() {
       return;
     }
 
+    // Validate username (minimum 3 characters)
+    if (username.length < 3) {
+      setErrorMessage('Username must be at least 3 characters long');
+      setIsLoading(false);
+      return;
+    }
+
     try {
       // Create user with Supabase Auth
       const { data, error } = await supabase.auth.signUp({
@@ -70,7 +78,15 @@ export default function DaftarAkunUser() {
         return;
       }
 
-      // Send email confirmation link (if not already done)
+      // Store username in the profiles table
+      const { error: profileError } = await supabase
+        .from('profiles') // Assuming you have a profiles table for additional user information
+        .upsert({ user_id: data.user.id, username }); // Store the username
+
+      if (profileError) {
+        console.error('Error updating profile:', profileError.message);
+      }
+
       alert('Please check your email for confirmation.');
       navigate('/Confirmation'); // Redirect to a confirmation page or message
 
@@ -90,6 +106,18 @@ export default function DaftarAkunUser() {
           <h2 className="text-2xl font-bold mb-6">Sign Up</h2>
 
           <form onSubmit={handleSignUp} className="space-y-6">
+            <div>
+              <label className="block text-sm font-medium text-gray-700">Username</label>
+              <input
+                type="text"
+                placeholder="Your username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-green-500"
+                required
+              />
+            </div>
+
             <div>
               <label className="block text-sm font-medium text-gray-700">Email</label>
               <input
@@ -141,7 +169,7 @@ export default function DaftarAkunUser() {
 
             <p className="text-center text-sm mt-4">
               Already have an account?{' '}
-              <a href="/login" className="text-red-500 font-medium hover:underline">
+              <a href="/LoginGuest" className="text-red-500 font-medium hover:underline">
                 Login
               </a>
             </p>
