@@ -10,14 +10,14 @@ const ProductCatalog = () => {
   const [selectedCategory, setSelectedCategory] = useState('Semua');
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Categories for filtering products (assuming these categories match the ones in your Supabase database)
+  // Categories for filtering products (using id_kategori from the database)
   const categories = [
-    { label: 'Semua', icon: null },
-    { label: 'Kepala', icon: <FaHeadSideVirus className="text-xl mr-2" /> },
-    { label: 'Batuk & Flu', icon: <GiMedicines className="text-xl mr-2" /> },
-    { label: 'Demam', icon: <MdOutlineLocalFireDepartment className="text-xl mr-2" /> },
-    { label: 'Mata', icon: <FaEyeDropper className="text-xl mr-2" /> },
-    { label: 'Pencernaan', icon: <GiStomach className="text-xl mr-2" /> },
+    { label: 'Semua', value: 'Semua', icon: null },
+    { label: 'Kepala', value: 1, icon: <FaHeadSideVirus className="text-xl mr-2" /> },
+    { label: 'Batuk & Flu', value: 2, icon: <GiMedicines className="text-xl mr-2" /> },
+    { label: 'Demam', value: 3, icon: <MdOutlineLocalFireDepartment className="text-xl mr-2" /> },
+    { label: 'Mata', value: 4, icon: <FaEyeDropper className="text-xl mr-2" /> },
+    { label: 'Pencernaan', value: 5, icon: <GiStomach className="text-xl mr-2" /> },
   ];
 
   // Fetch products from Supabase when the component mounts
@@ -69,8 +69,8 @@ const ProductCatalog = () => {
         {categories.map((cat, idx) => (
           <button
             key={idx}
-            onClick={() => setSelectedCategory(cat.label)}
-            className={`flex items-center px-4 py-2 rounded-md shadow transition font-medium ${selectedCategory === cat.label
+            onClick={() => setSelectedCategory(cat.value)}
+            className={`flex items-center px-4 py-2 rounded-md shadow transition font-medium ${selectedCategory === cat.value
                 ? 'bg-green-600 text-white'
                 : 'bg-white text-gray-600 hover:bg-green-100 hover:text-green-600'
               }`}
