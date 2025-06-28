@@ -1,103 +1,106 @@
 import React, { useState } from "react";
+import { BarChart2, Users, ClipboardList, Package, AlertTriangle, Menu, X } from "lucide-react";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 import { Link } from "react-router-dom";
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
-import { LayoutDashboard, ListOrdered, Edit3, Trash2, PlusCircle } from "lucide-react";
 
-const chartData = [
-  { name: "Jan", sales: 4000 },
-  { name: "Feb", sales: 3000 },
-  { name: "Mar", sales: 5000 },
-  { name: "Apr", sales: 4780 },
-  { name: "Mei", sales: 5890 },
-  { name: "Jun", sales: 4390 }
-];
-
-const medicineData = [
-  { id: 1, name: "Paracetamol", price: 6000, stock: 120 },
-  { id: 2, name: "Betadine", price: 10000, stock: 80 }
+const data = [
+  { bulan: "Jan", penjualan: 240000 },
+  { bulan: "Feb", penjualan: 180000 },
+  { bulan: "Mar", penjualan: 220000 },
+  { bulan: "Apr", penjualan: 200000 },
+  { bulan: "Mei", penjualan: 260000 },
+  { bulan: "Jun", penjualan: 210000 }
 ];
 
 export default function DashboardAdmin() {
-  const [activeMenu, setActiveMenu] = useState("dashboard");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen">
+    <div className="flex min-h-screen bg-gray-50">
+      {/* Sidebar Overlay for Mobile */}
+      {sidebarOpen && (
+        <div className="fixed inset-0 bg-black bg-opacity-40 z-30 md:hidden" onClick={() => setSidebarOpen(false)}></div>
+      )}
+
       {/* Sidebar */}
-      <aside className="w-64 bg-green-700 text-white p-6 shadow-md flex flex-col">
-        <h2 className="text-2xl font-bold mb-10">KlikApotek Admin</h2>
-        <nav className="space-y-4">
-          <button onClick={() => setActiveMenu("dashboard")} className={`w-full text-left flex items-center gap-2 px-3 py-2 rounded transition ${activeMenu === "dashboard" ? "bg-green-800" : "hover:bg-green-800"}`}>
-            <LayoutDashboard className="w-5 h-5" />
-            <span className="font-medium">Dashboard</span>
+      <div className={`fixed top-0 left-0 z-40 bg-white w-64 h-full shadow-lg transform ${sidebarOpen ? "translate-x-0" : "-translate-x-full"} md:translate-x-0 transition-transform duration-300 ease-in-out md:static md:block`}>
+        <div className="p-6 border-b border-gray-200 flex justify-between items-center md:block">
+          <h1 className="text-2xl font-bold text-green-700">KlikApotek</h1>
+          <button className="md:hidden text-gray-600" onClick={() => setSidebarOpen(false)}>
+            <X />
           </button>
-          <button onClick={() => setActiveMenu("obat")} className={`w-full text-left flex items-center gap-2 px-3 py-2 rounded transition ${activeMenu === "obat" ? "bg-green-800" : "hover:bg-green-800"}`}>
-            <ListOrdered className="w-5 h-5" />
-            <span className="font-medium">Data Obat</span>
-          </button>
+        </div>
+        <nav className="p-4 space-y-2">
+          <Link to="/admin" className="block px-4 py-2 rounded text-gray-700 hover:bg-green-100">Dashboard</Link>
+          <Link to="/obat" className="block px-4 py-2 rounded text-gray-700 hover:bg-green-100">Kelola Obat</Link>
+          <Link to="/transaksi" className="block px-4 py-2 rounded text-gray-700 hover:bg-green-100">Kelola Transaksi</Link>
+          <Link to="/pengguna" className="block px-4 py-2 rounded text-gray-700 hover:bg-green-100">Kelola Pengguna</Link>
         </nav>
-      </aside>
+      </div>
 
       {/* Main Content */}
-      <main className="flex-1 bg-gray-100 p-10">
-        {activeMenu === "dashboard" && (
-          <>
-            <h1 className="text-3xl font-bold text-gray-800 mb-6">Ringkasan Penjualan</h1>
-            <div className="bg-white rounded-2xl shadow-lg p-6">
-              <ResponsiveContainer width="100%" height={300}>
-                <BarChart data={chartData}>
-                  <XAxis dataKey="name" stroke="#4B5563" />
-                  <YAxis stroke="#4B5563" />
-                  <Tooltip />
-                  <Bar dataKey="sales" fill="#10B981" radius={[6, 6, 0, 0]} />
-                </BarChart>
-              </ResponsiveContainer>
-            </div>
-          </>
-        )}
+      <div className="flex-1 md:ml-64 p-6 w-full">
+        {/* Hamburger Button */}
+        <button
+          className="fixed top-4 left-4 z-50 md:hidden text-gray-700 bg-white p-2 rounded-full shadow"
+          onClick={() => setSidebarOpen(true)}
+        >
+          <Menu className="w-6 h-6" />
+        </button>
 
-        {activeMenu === "obat" && (
-          <>
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-2xl font-bold text-gray-800">Manajemen Obat</h2>
-              <Link
-                to="/tambah"
-                className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded flex items-center gap-2"
-              >
-                <PlusCircle className="w-5 h-5" /> Tambah Obat
-              </Link>
-            </div>
-            <div className="overflow-x-auto">
-              <table className="w-full text-left bg-white rounded-xl shadow-md">
-                <thead className="bg-green-600 text-white">
-                  <tr>
-                    <th className="p-4">Nama Obat</th>
-                    <th className="p-4">Harga</th>
-                    <th className="p-4">Stok</th>
-                    <th className="p-4">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {medicineData.map((med) => (
-                    <tr key={med.id} className="border-b hover:bg-gray-100">
-                      <td className="p-4">{med.name}</td>
-                      <td className="p-4">Rp{med.price.toLocaleString()}</td>
-                      <td className="p-4">{med.stock}</td>
-                      <td className="p-4 flex gap-2">
-                        <button className="bg-yellow-400 text-white px-3 py-1 rounded hover:bg-yellow-500 flex items-center gap-1">
-                          <Edit3 className="w-4 h-4" /> Edit
-                        </button>
-                        <button className="bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 flex items-center gap-1">
-                          <Trash2 className="w-4 h-4" /> Hapus
-                        </button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </>
-        )}
-      </main>
+        {/* Header */}
+        <div className="mb-10">
+          <h1 className="text-3xl font-bold text-green-800">Dashboard Admin</h1>
+          <p className="text-sm text-gray-600">Pantau aktivitas dan kelola data apotek secara real-time.</p>
+        </div>
+
+        {/* Statistik */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <CardStat title="Total Obat" value="134" icon={<Package />} />
+          <CardStat title="Transaksi Hari Ini" value="Rp1.500.000" icon={<ClipboardList />} />
+          <CardStat title="Pengguna Terdaftar" value="320" icon={<Users />} />
+          <CardStat title="Stok Hampir Habis" value="12 Obat" icon={<AlertTriangle className="text-red-500" />} />
+        </div>
+
+        {/* Grafik Penjualan */}
+        <div className="bg-white rounded-xl shadow p-6 mb-12">
+          <h2 className="text-xl font-bold mb-4 text-green-800">Grafik Penjualan Bulanan</h2>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart data={data} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="bulan" />
+              <YAxis />
+              <Tooltip />
+              <Bar dataKey="penjualan" fill="#16a34a" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
+
+        {/* Aktivitas Terbaru */}
+        <div className="bg-white rounded-xl shadow p-6 mb-12">
+          <h2 className="text-xl font-bold mb-4 text-green-800">Aktivitas Terbaru</h2>
+          <ul className="space-y-4 text-sm text-gray-700">
+            <li>✔️ Transaksi baru: Paracetamol 2 box oleh Clara Wijaya</li>
+            <li>✔️ Update stok: Betadine (tambah 50)</li>
+            <li>✔️ Pengguna baru: Ahmad Nasir mendaftar sebagai pelanggan</li>
+            <li>⚠️ Stok rendah: Mylanta tinggal 5 pcs</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CardStat({ title, value, icon }) {
+  return (
+    <div className="bg-white shadow rounded-xl p-4 flex items-center space-x-4">
+      <div className="p-3 bg-green-100 text-green-600 rounded-full">
+        {icon}
+      </div>
+      <div>
+        <p className="text-sm text-gray-500">{title}</p>
+        <p className="text-lg font-bold text-green-800">{value}</p>
+      </div>
     </div>
   );
 }
