@@ -41,7 +41,7 @@ const ProductDetail = () => {
         const { data: relatedData, error: relatedError } = await supabase
           .from('obat')
           .select('*')
-          .eq('category', data.category)  // Get products from the same category
+          .eq('id_kategori', data.id_kategori)  // Get products from the same category
           .neq('NIE', nie);  // Exclude the current product
 
         if (relatedError) {
@@ -101,7 +101,7 @@ const ProductDetail = () => {
               </div>
               <div className="flex items-center gap-2">
                 <CalendarDays className="w-5 h-5 text-green-600" />
-                <span>Tanggal Terbit: {product.date_published}</span> {/* Static date, consider making it dynamic */}
+                <span>Tanggal Terbit: {product.date_published}</span>
               </div>
             </div>
           </div>
