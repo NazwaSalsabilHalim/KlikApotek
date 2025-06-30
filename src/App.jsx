@@ -1,6 +1,7 @@
 import "./assets/tailwind.css";
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';
 import React, { Suspense } from "react";
+import OrderHistory from "./pages/OrderHistory";
 
 
 const WaitingForConfirmation = React.lazy(() => import("./pages/auth/Confirmation"));
@@ -28,6 +29,7 @@ function App() {
           <Route path="/Keranjang" element={<Keranjang />} />
           <Route path="/Bayar" element={<Bayar />} />
           <Route path="/product/:nie" element={<ProductDetail />} />
+          <Route path="/OrderHistory" element={<OrderHistory/>} />
         </Route>
 
         {/* Admin Route (ensure it's only accessible by admin users) */}
