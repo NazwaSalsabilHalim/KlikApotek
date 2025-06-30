@@ -37,7 +37,6 @@ const Keranjang = () => {
 
     fetchSessionAndCart();
 
-    // Ambil subscription dengan benar
     const { data: authSubscription } = supabase.auth.onAuthStateChange((_event, session) => {
       if (session?.user) {
         setUser(session.user);
@@ -175,8 +174,8 @@ const Keranjang = () => {
 
         <button
           onClick={() => {
-            localStorage.setItem('cartItems', JSON.stringify(cartItems));  // Simpan ke localStorage
-            navigate("/bayar");  // Redirect
+            localStorage.setItem('cartItems', JSON.stringify(cartItems));
+            navigate("/bayar");
           }}
           className="px-6 py-2 bg-green-600 text-white font-semibold rounded-lg hover:bg-green-700 transition"
         >
