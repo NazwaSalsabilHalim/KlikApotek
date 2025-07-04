@@ -44,12 +44,12 @@ function App() {
           <Route path="/KonfirmasiPemesanan" element={<KonfirmasiPemesanan />} />
         </Route>
         {/* Authentication Layout Routes */}
-        <Route element={<AuthLayout />}>
+        {/* <Route element={<AuthLayout />}> */}
           <Route path="/LoginAdmin" element={<LoginAdmin />} />
           <Route path="/LoginGuest" element={<LoginUser />} />
           <Route path="/DaftarAkun" element={<DaftarAkunUser />} />
           <Route path="/Confirmation" element={<WaitingForConfirmation />} />
-        </Route>
+        {/* </Route> */}
       </Routes>
     </Suspense>
   );
