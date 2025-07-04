@@ -1,57 +1,118 @@
-import React from 'react';
-import { FaUser, FaShoppingCart } from 'react-icons/fa';
-import { Link } from 'react-router-dom';
+import React from "react";
+import {
+  FaChartBar,
+  FaPills,
+  FaUsers,
+  FaClipboardList,
+  FaExclamationTriangle,
+} from "react-icons/fa";
+import { PackageSearch } from "lucide-react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
+import { NavLink } from "react-router-dom";
+import Sidebar from "../components/Sidebar"; // sesuaikan dengan path folder kamu
+
+const data = [
+  { bulan: "Jan", penjualan: 240000 },
+  { bulan: "Feb", penjualan: 180000 },
+  { bulan: "Mar", penjualan: 220000 },
+  { bulan: "Apr", penjualan: 200000 },
+  { bulan: "Mei", penjualan: 260000 },
+  { bulan: "Jun", penjualan: 210000 },
+];
+
+// Komponen untuk Kartu Statistik
+function CardStat({ title, value, icon }) {
+  return (
+    <div className="bg-white shadow rounded-xl p-4 flex items-center space-x-4">
+      <div className="p-3 bg-green-100 text-green-600 rounded-full text-xl">
+        {icon}
+      </div>
+      <div>
+        <p className="text-sm text-gray-500">{title}</p>
+        <p className="text-lg font-bold text-green-800">{value}</p>
+      </div>
+    </div>
+  );
+}
 
 export default function DashboardAdmin() {
+  const aktivitas = [
+    "✔ Transaksi baru: Paracetamol 2 box oleh Clara Wijaya",
+    "✔ Update stok: Betadine (tambah 50)",
+    "✔ Pengguna baru: Ahmad Nasir mendaftar sebagai pelanggan",
+    "⚠ Stok rendah: Mylanta tinggal 5 pcs",
+  ];
+
   return (
-    <div className="min-h-screen bg-gray-100 font-sans">
-      {/* Header */}
-      <header className="bg-white shadow px-6 py-4 flex items-center justify-between">
-        <div className="text-green-600 text-2xl font-bold">
-          KlikApotek - Admin
-        </div>
+    <div className="flex min-h-screen">
+      {/* Konten Utama */}
+      <main className="flex-1 p-8 bg-gradient-to-br from-green-50 to-white">
+        <h1 className="text-4xl font-extrabold text-green-700 mb-4 text-center">
+          Dashboard Admin
+        </h1>
+        <p className="text-center text-gray-600 mb-10">
+          Pantau aktivitas dan kelola data apotek secara real-time.
+        </p>
 
-        <div className="flex-grow mx-8 max-w-md w-full">
-          <input
-            type="text"
-            placeholder="Cari obat, produk medis..."
-            className="w-full px-4 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring focus:border-green-400"
+        {/* Statistik */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <CardStat title="Total Obat" value="134" icon={<FaPills />} />
+          <CardStat
+            title="Transaksi Hari Ini"
+            value="Rp1.500.000"
+            icon={<FaClipboardList />}
+          />
+          <CardStat
+            title="Pengguna Terdaftar"
+            value="320"
+            icon={<FaUsers />}
+          />
+          <CardStat
+            title="Stok Hampir Habis"
+            value="12 Obat"
+            icon={<FaExclamationTriangle className="text-red-500" />}
           />
         </div>
 
-        <div className="flex items-center space-x-6">
-          <FaUser className="text-gray-600 text-lg cursor-pointer" />
-          <FaShoppingCart className="text-gray-600 text-lg cursor-pointer" />
+        {/* Grafik Penjualan */}
+        <div className="bg-white rounded-2xl shadow p-6 mb-12">
+          <h2 className="text-xl font-bold mb-4 text-green-800 text-center">
+            Grafik Penjualan Bulanan
+          </h2>
+          <ResponsiveContainer width="100%" height={300}>
+            <BarChart
+              data={data}
+              margin={{ top: 10, right: 30, left: 0, bottom: 0 }}
+            >
+              <CartesianGrid strokeDasharray="3 3" />
+              <XAxis dataKey="bulan" />
+              <YAxis />
+              <Tooltip />
+              <Bar dataKey="penjualan" fill="#16a34a" radius={[4, 4, 0, 0]} />
+            </BarChart>
+          </ResponsiveContainer>
         </div>
 
-        <nav className="ml-10 space-x-6 hidden md:flex">
-          <button className="text-gray-700 hover:text-green-600">Beranda</button>
-          <button className="text-gray-700 hover:text-green-600">Tentang Kami</button>
-          <Link to="/katalog">
-            <button className="text-gray-700 hover:text-green-600">Katalog Produk</button>
-          </Link>
-          <button className="text-gray-700 hover:text-green-600">Hubungi Kami</button>
-        </nav>
-      </header>
-
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-green-600 to-green-500 text-white px-6 py-20 flex flex-col-reverse md:flex-row items-center justify-between">
-        <div className="text-center md:text-left md:w-1/2">
-          <h1 className="text-4xl font-extrabold mb-4">Selamat datang, Admin!</h1>
-          <p className="text-lg mb-6">Silakan login untuk mengelola sistem KlikApotek.</p>
-          <button className="bg-white text-green-600 font-semibold py-2 px-6 rounded-full shadow hover:bg-gray-100 transition">
-            Sini login dulu
-          </button>
+        {/* Aktivitas Terbaru */}
+        <div className="bg-white rounded-2xl shadow p-6">
+          <h2 className="text-xl font-bold mb-4 text-green-800 text-center">
+            Aktivitas Terbaru
+          </h2>
+          <ul className="space-y-4 text-sm text-gray-700">
+            {aktivitas.map((item, index) => (
+              <li key={index}>{item}</li>
+            ))}
+          </ul>
         </div>
-
-        <div className="md:w-1/2 mb-10 md:mb-0">
-          <img
-            src="/img/Apoteker.png"
-            alt="Admin Illustration"
-            className="w-full h-auto max-w-md mx-auto drop-shadow-xl rounded-lg"
-          />
-        </div>
-      </section>
+      </main>
     </div>
   );
 }

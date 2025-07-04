@@ -16,6 +16,10 @@ const ProductDetail = React.lazy(() => import ("./pages/ProductDetail"));
 const GuestLayout = React.lazy(() => import("./layouts/GuestLayout"));
 const Keranjang = React.lazy(() => import ("./pages/Keranjang"));
 const Bayar = React.lazy(() => import ("./pages/Payment"));
+const AdminLayout = React.lazy(() => import ("./layouts/AdminLayout"));
+const KelolaObat = React.lazy(()=> import("./pages/KelolaObat"));
+const KonfirmasiPemesanan = React.lazy(()=> import("./pages/KonfirmasiPemesanan"));
+const LoginAdmin = React.lazy(() => import("./pages/auth/LoginAdmin"));
 
 function App() {
   return (
@@ -33,14 +37,19 @@ function App() {
         </Route>
 
         {/* Admin Route (ensure it's only accessible by admin users) */}
-        <Route path="/Admin" element={<DashboardAdmin />} />
-
+         {/* Layout untuk ADMIN */}
+        <Route element={<AdminLayout />}>
+          <Route path="/Admin" element={<DashboardAdmin />} />
+          <Route path="/KelolaObat" element={<KelolaObat />} />
+          <Route path="/KonfirmasiPemesanan" element={<KonfirmasiPemesanan />} />
+        </Route>
         {/* Authentication Layout Routes */}
-        <Route element={<AuthLayout />}>
+        {/* <Route element={<AuthLayout />}> */}
+          <Route path="/LoginAdmin" element={<LoginAdmin />} />
           <Route path="/LoginGuest" element={<LoginUser />} />
           <Route path="/DaftarAkun" element={<DaftarAkunUser />} />
           <Route path="/Confirmation" element={<WaitingForConfirmation />} />
-        </Route>
+        {/* </Route> */}
       </Routes>
     </Suspense>
   );
